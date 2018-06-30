@@ -107,15 +107,15 @@ For those of you who lost track, here is my Pinbot.ino with all the parts as des
 				      0,0,0,0,0,0,0,0};
 
     const struct GameDef PB_GameDefinition = {
-	  PB_setList,					// GameSettingsList
-	  (byte*)PB_defaults,				// GameDefaultsPointer
+	  PB_setList,				// GameSettingsList
+	  (byte*)PB_defaults,			// GameDefaultsPointer
 	  "PB_SET.APC",				// GameSettingsFileName
-	  "PBSCORES.APC",				// HighScoresFileName
-	  PB_AttractMode,				// AttractMode
+	  "PBSCORES.APC",			// HighScoresFileName
+	  PB_AttractMode,			// AttractMode
 	  PB_SolTimes};				// Default activation times of solenoids
 
     void PB_init() {
-	  GameDefinition = PB_GameDefinition;}// read the game specific settings and highscores
+	  GameDefinition = PB_GameDefinition;}  // read the game specific settings and highscores
 
     void PB_AttractMode() {
 	  DispRow1 = DisplayUpper;
@@ -147,20 +147,20 @@ The switch handler PB_AttractModeSW is now called when a switch is pressed with 
     void PB_AttractModeSW(byte Select) {
 	switch(Select) {
 	case 3:							// credit button
-		// enter game
-		break;
+	  // enter game
+	  break;
 	case 72:
-		Switch_Pressed = DummyProcess;
-		LampPattern = NoLamps;                          	// Turn off all lamps
-		ReleaseAllSolenoids();
-		if (digitalRead(UpDown)) {
-			WriteUpper("  TEST  MODE  ");
-			WriteLower("              ");
-			AppByte = 0;
-			ActivateTimer(1000, 0, PB_Testmode);}
-		else {
-			Settings_Enter();}
-		break;
+	  Switch_Pressed = DummyProcess;
+	  LampPattern = NoLamps;                          	// Turn off all lamps
+	  ReleaseAllSolenoids();
+	  if (digitalRead(UpDown)) {
+	    WriteUpper("  TEST  MODE  ");
+	    WriteLower("              ");
+	    AppByte = 0;
+	    ActivateTimer(1000, 0, PB_Testmode);}
+	  else {
+	    Settings_Enter();}
+	  break;
 	}}
 
 The credit button (Switch 3) is not needed at the moment, I just put it there to show how the game ist started later. You may wonder what is meant with switch 72, as the switch matrix just contains 64. This is due to the APC is handling the special solenoid triggers as well as the Memory Protect and the Advance switch as numbers 65 to 72. A table of these special switches can be found in the APC software reference.  
@@ -170,34 +170,34 @@ When test mode is being entered, all lamps are turned off by setting the LampPat
 Of course there are various ways to program a testmode. I‘ve chosen a structure which is mainly a switch handler with an additional functionality for the initial call. I realized that with two nested switch statements, the outer one distinguishes the different tests while the inner one processes the switches. The basic structure becomes clear in the following first part of the testmode which mainly consists of the display test.
 
     void PB_Testmode(byte Select) {
-	Switch_Pressed = PB_Testmode;
-	switch(AppByte) {				// which testmode?
-	case 0:						// display test
-		switch(Select) {			// switch events
-		case 0:					// init (not triggered by switch)
-			*(DisplayLower) = 0;		// clear credit display
-			*(DisplayLower+16) = 0;
-			*(DisplayUpper) = 0;
-			*(DisplayUpper+16) = 0;
-			WriteUpper("DISPLAY TEST  ");
-			WriteLower("              ");
-			AppByte2 = 0;
-			break;
-		case 3:					// credit button
-			WriteUpper("0000000000000000");
-			WriteLower("0000000000000000");
-			AppByte2 = ActivateTimer(1000, 32, PB_DisplayCycle);
-			break;
-		case 72:				// advance button
-			if (AppByte2) {
-				KillTimer(AppByte2);
-				AppByte2 = 0;}
-			else {
-				AppByte++;}
-			PB_Testmode(0);}
-		break;
-	case 1:						// switch edges test
-		switch(Select) {			// switch events
+      Switch_Pressed = PB_Testmode;
+      switch(AppByte) {				// which testmode?
+      case 0:					// display test
+        switch(Select) {			// switch events
+        case 0:					// init (not triggered by switch)
+          *(DisplayLower) = 0;		        // clear credit display
+          *(DisplayLower+16) = 0;
+          *(DisplayUpper) = 0;
+          *(DisplayUpper+16) = 0;
+          WriteUpper("DISPLAY TEST  ");
+          WriteLower("              ");
+          AppByte2 = 0;
+          break;
+        case 3:					// credit button
+          WriteUpper("0000000000000000");
+          WriteLower("0000000000000000");
+          AppByte2 = ActivateTimer(1000, 32, PB_DisplayCycle);
+          break;
+        case 72:				// advance button
+          if (AppByte2) {
+            KillTimer(AppByte2);
+            AppByte2 = 0;}
+          else {
+            AppByte++;}
+          PB_Testmode(0);}
+          break;
+        case 1:					// switch edges test
+          switch(Select) {			// switch events
 
 As I‘ve disabled the switches when calling the testmode in the Attract Mode, I have to enable them now for being able to process any buttons during the testmode. By pointing Switch_Pressed to the PB_Testmode I ensure that this routine is called every time a switch is pressed. Basically my PB_Testmode is a switch handler and the byte it gets as an argument when being called contains the number of the switch which has caused the call (byte Select). To process this switch correctly I first have to determine which test is currently running - the outer switch statement uses the AppByte variable to distinguish the tests. Before calling the testmode from the attract mode I‘ve set AppByte to zero which ensures that my testmode starts with the display test. Inside of this outer switch statement there is a second one which processes the switch which caused the call. However there is one exception to a normal switch handler, the switch(Select) features a case 0 even though there is no switch 0. I use this case to show the test name currently being processed. That means when PB_Testmode is first called I set AppByte as well as the calling argument to 0. The first indicates the display test and the second one just clears the credit display and shows „DISPLAY TEST“ in the upper display. After that only the switches 3 (ctredit button) and 72 (advance button) can cause any action.  
 The credit button starts the actual test and therefore fills the display with the first character to be shown (all 0s) and then calls a timer to proceed. I‘m going to explain PB_Display_Cycle later, for the moment it is only important that the number of the timer handling the display test is stored in AppByte2.  
@@ -208,16 +208,16 @@ After I have explained the basic structure of the testmode PB_Testmode, which st
 Let‘s start with the display test. The purpose of this test is to display all numbers and characters one after another showing each one for half a second.  
 Hence, the display is filled with 0s (the first character to be shown) when the display test is selected in the main testmode program. After that a timer is activated which calls the PB_DisplayCycle routine after one second. 
 
-    void PB_DisplayCycle(byte CharNo) {         	// Display cycle test
+    void PB_DisplayCycle(byte CharNo) {         	 // Display cycle test
       if (!digitalRead(UpDown)) {                        // cycle only if Up/Down switch is not pressed
-        if (CharNo == 116) {                             	// if the last character is reached
-    	    CharNo = 32;}                                 	// start from the beginning
+        if (CharNo == 116) {                             // if the last character is reached
+    	    CharNo = 32;}                                // start from the beginning
         else {
-          if (CharNo == 50) {                            	// reached the gap between numbers and characters?
+          if (CharNo == 50) {                            // reached the gap between numbers and characters?
       	    CharNo = 66;}
       else {
-      	CharNo = CharNo+2;}}                   	// otherwise show next character
-    for (i=0; i<16; i++) {                            	// use for all alpha digits
+      	CharNo = CharNo+2;}}                   	         // otherwise show next character
+    for (i=0; i<16; i++) {                            	 // use for all alpha digits
       if ((i==0) || (i==8)) {
         DisplayUpper[2*i] = LeftCredit[CharNo];
         DisplayUpper[2*i+1] = LeftCredit[CharNo+1];
@@ -241,33 +241,33 @@ Since this routine calls itself again and again by a timer, it can be regarded a
 The switch test doesn‘t need a subroutine to work but just consists of the switch handler.
 
 
-    case 1:						// switch edges test
-	switch(Select) {			// switch events
+    case 1:					// switch edges test
+      switch(Select) {			        // switch events
 	case 0:					// init (not triggered by switch)
-		AppByte2 = 0;
-		WriteUpper(" SWITCHEDGES  ");
-		WriteLower("              ");
-		break;
+	  AppByte2 = 0;
+	  WriteUpper(" SWITCHEDGES  ");
+	  WriteLower("              ");
+	  break;
 	case 72:				// advance button
-		if (AppByte2) {
-			AppByte2 = 0;}
-		else {
-			AppByte++;}
-		PB_Testmode(0);
-		break;
+	  if (AppByte2) {
+	    AppByte2 = 0;}
+	  else {
+	    AppByte++;}
+	  PB_Testmode(0);
+	  break;
 	case 3:					// credit button
-		if (!AppByte2) {
-			WriteUpper(" LATESTEDGES  ");
-			AppByte2 = 1;
-			break;}
+	  if (!AppByte2) {
+	    WriteUpper(" LATESTEDGES  ");
+	    AppByte2 = 1;
+	    break;}
 	default:				// all other switches
-		ConvertToBCD(Select);         // convert the switch number to BCD
-		for (i=1; i<24; i++) {              // move all characters in the lower display row 4 chars to the left
-		DisplayLower[i] = DisplayLower[i+8];}
-		*(DisplayLower+28) = DispPattern2[32 + 2 * ByteBuffer2]; // and insert the two result digits to the right of the row
-		*(DisplayLower+29) = DispPattern2[33 + 2 * ByteBuffer2];
-		*(DisplayLower+30) = DispPattern2[32 + 2 * ByteBuffer];
-		*(DisplayLower+31) = DispPattern2[33 + 2 * ByteBuffer];}
+	  ConvertToBCD(Select);                 // convert the switch number to BCD
+	  for (i=1; i<24; i++) {                // move all characters in the lower display row 4 chars to the left
+	  DisplayLower[i] = DisplayLower[i+8];}
+	  *(DisplayLower+28) = DispPattern2[32 + 2 * ByteBuffer2]; // and insert the two result digits to the right of the row
+	  *(DisplayLower+29) = DispPattern2[33 + 2 * ByteBuffer2];
+	  *(DisplayLower+30) = DispPattern2[32 + 2 * ByteBuffer];
+	  *(DisplayLower+31) = DispPattern2[33 + 2 * ByteBuffer];}
 	break;
 
 There are three special cases. As in the display test, case 0 just shows the name of the current test and waits for the credit button (case 3) to enter the test or the advance button (case 72) to proceed to the next test.  
@@ -278,33 +278,33 @@ AppByte2 is used as an indicator whether the test is active (AppByte2 = 1) or th
 The solenoid test is very similar to the display test, it also has a dedicated subroutine which is called from the test, fires a coil and uses a timer to proceed to the next solenoid after some waiting time has passed.
 
     void PB_FireSolenoids(byte Solenoid) {                	// cycle all solenoids
-	if (AppBool) {					// if C bank solenoid
-		ActivateSolenoid(700, 14);		// activate the relay
-		ActivateTimer(100, Solenoid, PB_ActivateC_Bank);	// and delay the solenoid
-		*(DisplayLower+30) = DispPattern2[('C'-32)*2];		// show the C
-		*(DisplayLower+31) = DispPattern2[('C'-32)*2+1];
-		if (!digitalRead(UpDown)) {
-			AppBool = false;
-			Solenoid++;}}
-	else {						// if A bank solenoid
-		ConvertToBCD(Solenoid);                           // convert the actual solenoid number
-		*(DisplayLower+26) = DispPattern2[32 + 2 * ByteBuffer2]; // and show it
-		*(DisplayLower+27) = DispPattern2[33 + 2 * ByteBuffer2];
-		*(DisplayLower+28) = DispPattern2[32 + 2 * ByteBuffer];
-		*(DisplayLower+29) = DispPattern2[33 + 2 * ByteBuffer];
-		ActivateSolenoid(0, Solenoid);                    // activate the solenoid
-		if (Solenoid < 9) {
-			*(DisplayLower+30) = DispPattern2[('A'-32)*2];	// show the A
-			*(DisplayLower+31) = DispPattern2[('A'-32)*2+1];
-			if (!digitalRead(UpDown)) {
-				AppBool = true;}}
-		else {
-			*(DisplayLower+30) = DispPattern2[(' '-32)*2];	// delete the C
-			*(DisplayLower+31) = DispPattern2[(' '-32)*2+1];
-			if (!digitalRead(UpDown)) {
-				Solenoid++;                                   // increase the solenoid counter
-				if (Solenoid == 22) {                         // maximum reached?
-					Solenoid = 1;}}}}                           // then start again
+	if (AppBool) {					        // if C bank solenoid
+	  ActivateSolenoid(700, 14);		                // activate the relay
+	  ActivateTimer(100, Solenoid, PB_ActivateC_Bank);	// and delay the solenoid
+	  *(DisplayLower+30) = DispPattern2[('C'-32)*2];	// show the C
+	  *(DisplayLower+31) = DispPattern2[('C'-32)*2+1];
+	  if (!digitalRead(UpDown)) {
+	    AppBool = false;
+	    Solenoid++;}}
+	else {						        // if A bank solenoid
+	  ConvertToBCD(Solenoid);                               // convert the actual solenoid number
+	  *(DisplayLower+26) = DispPattern2[32 + 2 * ByteBuffer2]; // and show it
+	  *(DisplayLower+27) = DispPattern2[33 + 2 * ByteBuffer2];
+	  *(DisplayLower+28) = DispPattern2[32 + 2 * ByteBuffer];
+	  *(DisplayLower+29) = DispPattern2[33 + 2 * ByteBuffer];
+	  ActivateSolenoid(0, Solenoid);                        // activate the solenoid
+	  if (Solenoid < 9) {
+	    *(DisplayLower+30) = DispPattern2[('A'-32)*2];	// show the A
+	    *(DisplayLower+31) = DispPattern2[('A'-32)*2+1];
+	    if (!digitalRead(UpDown)) {
+	      AppBool = true;}}
+	  else {
+	    *(DisplayLower+30) = DispPattern2[(' '-32)*2];	// delete the C
+	    *(DisplayLower+31) = DispPattern2[(' '-32)*2+1];
+	    if (!digitalRead(UpDown)) {
+	      Solenoid++;                                       // increase the solenoid counter
+	      if (Solenoid == 22) {                             // maximum reached?
+	        Solenoid = 1;}}}}                               // then start again
 	AppByte2 = ActivateTimer(1000, Solenoid, PB_FireSolenoids);}   // come back in one second
 
 The command to use a coil is ActivateSolenoid(Duration, SolenoidNumber). If Duration is set to zero, the default time for the chosen solenoid is used as specified in the PB_SolTimes array.  
@@ -328,7 +328,7 @@ The single lamp test also resembles the display and solenoid tests. Note that in
           Lamp[LampMax] = false;}
         CurrentLamp++;                                    // increase the lamp counter
         if (CurrentLamp == LampMax+1) {                   // maximum reached?
-    	    CurrentLamp = 1;}}                              // then start again
+    	  CurrentLamp = 1;}}                              // then start again
       AppByte2 = ActivateTimer(1000, CurrentLamp, PB_ShowLamp);} // come back in one second
 ## 3 The Attract Mode
 Until now I just used the attract mode to show a message and enter the testmode. This is of course a bit lame since a normal attract mode features some fancy lightshow and displays status and highscore messages.
@@ -370,12 +370,12 @@ Usually the basic stuff being displayed during attract mode is the name of the m
             Event = 2;}				// skip case 1
           break;
         case 1:					// show points of previous game
-    	    WriteUpper2("              ");                  // erase display
-    	    WriteLower2("              ");
-    	      for (i=1; i<=NoPlayers; i++) {         // display the points of all active players
-    	  	    ShowNumber(8*i-1, Points[i]);}
-    	    ActivateTimer(50, 1, ScrollUpper);
-    	    ActivateTimer(900, 1, ScrollLower);
+    	  WriteUpper2("              ");                  // erase display
+    	  WriteLower2("              ");
+    	  for (i=1; i<=NoPlayers; i++) {         // display the points of all active players
+    	     ShowNumber(8*i-1, Points[i]);}
+    	  ActivateTimer(50, 1, ScrollUpper);
+    	  ActivateTimer(900, 1, ScrollLower);
           Event++;
           break;
         case 2:					// Show highscores
