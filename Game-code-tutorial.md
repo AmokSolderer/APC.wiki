@@ -171,11 +171,11 @@ Of course there are various ways to program a testmode. I‘ve chosen a structur
 
     void PB_Testmode(byte Select) {
       Switch_Pressed = PB_Testmode;
-      switch(AppByte) {				// which testmode?
-      case 0:					// display test
-        switch(Select) {			// switch events
-        case 0:					// init (not triggered by switch)
-          *(DisplayLower) = 0;		        // clear credit display
+      switch(AppByte) {                                          // which testmode?
+      case 0:                                                    // display test
+        switch(Select) {                                         // switch events
+        case 0:                                                  // init (not triggered by switch)
+          *(DisplayLower) = 0;                                   // clear credit display
           *(DisplayLower+16) = 0;
           *(DisplayUpper) = 0;
           *(DisplayUpper+16) = 0;
@@ -183,12 +183,12 @@ Of course there are various ways to program a testmode. I‘ve chosen a structur
           WriteLower("              ");
           AppByte2 = 0;
           break;
-        case 3:					// credit button
+        case 3:                                                  // credit button
           WriteUpper("0000000000000000");
           WriteLower("0000000000000000");
           AppByte2 = ActivateTimer(1000, 32, PB_DisplayCycle);
           break;
-        case 72:				// advance button
+        case 72:                                                 // advance button
           if (AppByte2) {
             KillTimer(AppByte2);
             AppByte2 = 0;}
@@ -196,8 +196,8 @@ Of course there are various ways to program a testmode. I‘ve chosen a structur
             AppByte++;}
           PB_Testmode(0);}
           break;
-        case 1:					// switch edges test
-          switch(Select) {			// switch events
+        case 1:                                                  // switch edges test
+          switch(Select) {                                       // switch events
 
 As I‘ve disabled the switches when calling the testmode in the Attract Mode, I have to enable them now for being able to process any buttons during the testmode. By pointing Switch_Pressed to the PB_Testmode I ensure that this routine is called every time a switch is pressed. Basically my PB_Testmode is a switch handler and the byte it gets as an argument when being called contains the number of the switch which has caused the call (byte Select). To process this switch correctly I first have to determine which test is currently running - the outer switch statement uses the AppByte variable to distinguish the tests. Before calling the testmode from the attract mode I‘ve set AppByte to zero which ensures that my testmode starts with the display test. Inside of this outer switch statement there is a second one which processes the switch which caused the call. However there is one exception to a normal switch handler, the switch(Select) features a case 0 even though there is no switch 0. I use this case to show the test name currently being processed. That means when PB_Testmode is first called I set AppByte as well as the calling argument to 0. The first indicates the display test and the second one just clears the credit display and shows „DISPLAY TEST“ in the upper display. After that only the switches 3 (ctredit button) and 72 (advance button) can cause any action.  
 The credit button starts the actual test and therefore fills the display with the first character to be shown (all 0s) and then calls a timer to proceed. I‘m going to explain PB_Display_Cycle later, for the moment it is only important that the number of the timer handling the display test is stored in AppByte2.  
@@ -208,16 +208,16 @@ After I have explained the basic structure of the testmode PB_Testmode, which st
 Let‘s start with the display test. The purpose of this test is to display all numbers and characters one after another showing each one for half a second.  
 Hence, the display is filled with 0s (the first character to be shown) when the display test is selected in the main testmode program. After that a timer is activated which calls the PB_DisplayCycle routine after one second. 
 
-    void PB_DisplayCycle(byte CharNo) {         	 // Display cycle test
+    void PB_DisplayCycle(byte CharNo) {                  // Display cycle test
       if (!digitalRead(UpDown)) {                        // cycle only if Up/Down switch is not pressed
         if (CharNo == 116) {                             // if the last character is reached
-    	    CharNo = 32;}                                // start from the beginning
+          CharNo = 32;}                                  // start from the beginning
         else {
           if (CharNo == 50) {                            // reached the gap between numbers and characters?
       	    CharNo = 66;}
       else {
-      	CharNo = CharNo+2;}}                   	         // otherwise show next character
-    for (i=0; i<16; i++) {                            	 // use for all alpha digits
+        CharNo = CharNo+2;}}                             // otherwise show next character
+    for (i=0; i<16; i++) {                               // use for all alpha digits
       if ((i==0) || (i==8)) {
         DisplayUpper[2*i] = LeftCredit[CharNo];
         DisplayUpper[2*i+1] = LeftCredit[CharNo+1];
@@ -241,28 +241,28 @@ Since this routine calls itself again and again by a timer, it can be regarded a
 The switch test doesn‘t need a subroutine to work but just consists of the switch handler.
 
 
-    case 1:					// switch edges test
-      switch(Select) {			        // switch events
-	case 0:					// init (not triggered by switch)
+    case 1:                                            // switch edges test
+      switch(Select) {                                 // switch events
+	case 0:                                            // init (not triggered by switch)
 	  AppByte2 = 0;
 	  WriteUpper(" SWITCHEDGES  ");
 	  WriteLower("              ");
 	  break;
-	case 72:				// advance button
+	case 72:                                           // advance button
 	  if (AppByte2) {
 	    AppByte2 = 0;}
 	  else {
 	    AppByte++;}
 	  PB_Testmode(0);
 	  break;
-	case 3:					// credit button
+	case 3:	                                           // credit button
 	  if (!AppByte2) {
 	    WriteUpper(" LATESTEDGES  ");
 	    AppByte2 = 1;
 	    break;}
-	default:				// all other switches
-	  ConvertToBCD(Select);                 // convert the switch number to BCD
-	  for (i=1; i<24; i++) {                // move all characters in the lower display row 4 chars to the left
+	default:                                           // all other switches
+	  ConvertToBCD(Select);                            // convert the switch number to BCD
+	  for (i=1; i<24; i++) {                           // move all characters in the lower display row 4 chars to the left
 	  DisplayLower[i] = DisplayLower[i+8];}
 	  *(DisplayLower+28) = DispPattern2[32 + 2 * ByteBuffer2]; // and insert the two result digits to the right of the row
 	  *(DisplayLower+29) = DispPattern2[33 + 2 * ByteBuffer2];
@@ -328,7 +328,7 @@ The single lamp test also resembles the display and solenoid tests. Note that in
           Lamp[LampMax] = false;}
         CurrentLamp++;                                    // increase the lamp counter
         if (CurrentLamp == LampMax+1) {                   // maximum reached?
-    	  CurrentLamp = 1;}}                              // then start again
+          CurrentLamp = 1;}}                              // then start again
       AppByte2 = ActivateTimer(1000, CurrentLamp, PB_ShowLamp);} // come back in one second
 ## 3 The Attract Mode
 Until now I just used the attract mode to show a message and enter the testmode. This is of course a bit lame since a normal attract mode features some fancy lightshow and displays status and highscore messages.
@@ -364,21 +364,21 @@ Usually the basic stuff being displayed during attract mode is the name of the m
           ActivateTimer(900, 1, PB_AttractScroll);
           WriteLower2("              ");
           ActivateTimer(1400, 1, ScrollLower);
-          if (NoPlayers) {				// was there a previous game?
-            Event++;}				// proceed to case 1 next time
-          else {					// no previous games since power on
-            Event = 2;}				// skip case 1
+          if (NoPlayers) {                                     // was there a previous game?
+            Event++;}                                          // proceed to case 1 next time
+          else {                                               // no previous games since power on
+            Event = 2;}                                        // skip case 1
           break;
-        case 1:					// show points of previous game
-    	  WriteUpper2("              ");                  // erase display
-    	  WriteLower2("              ");
-    	  for (i=1; i<=NoPlayers; i++) {         // display the points of all active players
-    	     ShowNumber(8*i-1, Points[i]);}
-    	  ActivateTimer(50, 1, ScrollUpper);
-    	  ActivateTimer(900, 1, ScrollLower);
+        case 1:                                                // show points of previous game
+          WriteUpper2("              ");                       // erase display
+          WriteLower2("              ");
+          for (i=1; i<=NoPlayers; i++) {                       // display the points of all active players
+            ShowNumber(8*i-1, Points[i]);}
+          ActivateTimer(50, 1, ScrollUpper);
+          ActivateTimer(900, 1, ScrollLower);
           Event++;
           break;
-        case 2:					// Show highscores
+        case 2:                                                // Show highscores
           WriteUpper2("1>     2>     ");
           WriteLower2("              ");
           for (i=0; i<3; i++) {
