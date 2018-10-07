@@ -1,3 +1,5 @@
+
+***
 # How to create my own game code?
 
 Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested it with an existing game software and now you‘re keen to write your own stuff. This document will use the generation of a new Pinbot code sheet as an example to explain how to do so.
@@ -414,3 +416,5 @@ Usually the basic stuff being displayed during attract mode is the name of the m
 In order to start the display cycling, the The PB_AttractDisplayCycle subroutine has to be called once from the attract mode. After that it can be regarded as an own and independent process which calls itself all 4s to update the displays.  
 As the timer number is not stored this time, the only way to stop this process is to call KillAllTimers() which kills all timers and therefore stops all processes. Normally this is not the most elegant way of process handling, but as the attract mode has quite some processes running, it makes sense to stop everything and start from scratch when leaving it.
 
+
+***
