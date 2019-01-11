@@ -12,13 +12,14 @@ The APC is a controller for Williams pinball machines. It uses an Arduino Due an
 * Interface for auxiliary hardware (the pinout is compatible to the Sound Overlay Solenoid Board used in games like Whirlwind, but it is upgraded a bit to support all kinds of self made hardware)
 
 To summarize the above it can be said that the APC does replace all CPU, power driver and sound related boards. However, you still need the power supply board and the interconnect boards used by several System 11 games.
+
+
+To see the APC and the LED Expansion board in action take a look at my video:
+
 The following picture shows the APC in a Black Knight with the LED Expansion board connected to the Auxiliary hardware interface. The LED expansion board is a self made board to control WS2812 based LED-Strips with the APC.
 
 ![Arduino Pinball Controller](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/BKopen.JPG)
 
 It also works in System11 machines like this Pinbot.
-
-To see the APC and the LED Expansion board in action take a look at my video:
-
 
 It has been tested with System 7 and System 11 machines, but it should work with System 6 and System 9 also.
