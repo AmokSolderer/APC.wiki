@@ -24,4 +24,4 @@ It also works in System11 machines like this Pinbot.
 
 It has been tested with a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
 
-## Current Status (Jan 2019)
+### Current Status (Jan 2019)
