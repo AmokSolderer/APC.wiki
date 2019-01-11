@@ -22,4 +22,6 @@ The following picture shows the APC in a Black Knight with the LED Expansion boa
 
 It also works in System11 machines like this Pinbot.
 
-It has been tested with System 7 and System 11 machines, but it should work with System 6 and System 9 also.
+It has been tested with a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
+
+## Current Status (Jan 2019)
