@@ -36,7 +36,7 @@ Basically the aux hardware interface is an 8 bit bus with several enable signals
 
 ### Hardware
 
-The APC revision you see in the pictures and videos is 2.0 which had issues with the reset circuit and was therefore upgraded to 2.1. Even though this works flawlessly for more than a year now, I am about to built one board of APC revision 2.2.
+The APC revision you see in the pictures and videos is 2.0 which had issues with the reset circuit and was therefore reworked to 2.1. Even though this works flawlessly for more than a year now, I am about to built one board of APC revision 2.2.
 
 The changes are minor:
 * Lamp driver changed to cut down the parts list by one IC and a resistor network
@@ -51,4 +51,6 @@ Pic Pinbot
 
 ### Software
 
+With the hardware being quite mature, the future work lies mainly in the software. The current status is as follows:
+* 
 
