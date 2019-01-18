@@ -1,6 +1,6 @@
 # The Arduino Pinball Controller
 
-### Overview
+## Overview
 
 The APC is a controller for Williams pinball machines. It uses an Arduino Due and contains all the circuitry required to run a Williams pinball machine from System 6 to System 11c:
 
@@ -33,11 +33,22 @@ Link hardware section
 Basically the aux hardware interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
 
 I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
-In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connector reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
+
+In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connectors reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
 
 Pic Pinbot
 
-### Current Status (Jan 2019)
+## Current Status (Jan 2019)
 
+### Hardware
+
+The APC revision you see in the pictures and videos is 2.0 which had issues with the reset circuit and was therefore upgraded to 2.1. Even though this works flawlessly for more than a year now, I am about to built one board of APC revision 2.2.
+
+The changes are minor:
+* Lamp driver changed to cut down the parts list by one IC and a resistor network
+* Layout change to improve the EMI robustness of the data bus
+* Layout change of the audio amplifier to avoid the loudspeaker connector being next to the amplifier IC (which can be awkward if you want to mount a heatsink)
+
+### Software
 
 
