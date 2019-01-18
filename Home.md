@@ -32,12 +32,6 @@ Link hardware section
 
 Basically the aux hardware interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
 
-I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
-
-In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connectors reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
-
-Pic Pinbot
-
 ## Current Status (Jan 2019)
 
 ### Hardware
@@ -48,6 +42,12 @@ The changes are minor:
 * Lamp driver changed to cut down the parts list by one IC and a resistor network
 * Layout change to improve the EMI robustness of the data bus
 * Layout change of the audio amplifier to avoid the loudspeaker connector being next to the amplifier IC (which can be awkward if you want to mount a heatsink)
+
+I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
+
+In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connectors reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
+
+Pic Pinbot
 
 ### Software
 
