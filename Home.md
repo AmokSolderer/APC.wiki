@@ -1,5 +1,6 @@
 # The Arduino Pinball Controller
 
+### Overview
 
 The APC is a controller for Williams pinball machines. It uses an Arduino Due and contains all the circuitry required to run a Williams pinball machine from System 6 to System 11c:
 
@@ -13,7 +14,9 @@ The APC is a controller for Williams pinball machines. It uses an Arduino Due an
 
 To summarize the above it can be said that the APC does replace all CPU, power driver and sound related boards. That means you still need the power supply board and the interconnect boards used by several System 11 games.
 
-To see the APC and the LED Expansion board in action take a look at my video:
+To see the APC in action take a look at my video:
+
+BK game video
 
 The following picture shows the APC in a Black Knight with the LED Expansion board connected to the Auxiliary hardware interface.
 
@@ -21,12 +24,20 @@ The following picture shows the APC in a Black Knight with the LED Expansion boa
 
 A short video with this setup can be found here
 
+LED video
+
 The LED expansion board is a self made board to control WS2812 based LED-Strips with the APC. In this case it's used just as an example. For more information about this board please refer to corresponding section in the WIKI.
+
+Link hardware section
 
 Basically the aux hardware interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
 
-The APC can also be used in System11 machines like this Pinbot.
+I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
+In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connector reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
 
-It has been tested with a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
+Pic Pinbot
 
 ### Current Status (Jan 2019)
+
+
+
