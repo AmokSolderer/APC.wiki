@@ -2,7 +2,7 @@
 ![APC 2.0](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC.JPG)
 ## Overview
 
-The APC is a controller for Williams pinball machines. It uses an Arduino Due and contains all the circuitry required to run a Williams pinball machine from System 6 to System 11c:
+The APC is a controller for Williams pinball machines. It uses an Arduino Due and contains all the circuitry required to run a Williams pinball machine from System 6 to System 11c (and the compatible Data East machines):
 
 * Display interface for all corresponding display types
 * 24 Solenoid drivers
@@ -43,7 +43,7 @@ The changes are minor:
 * Layout change to improve the EMI robustness of the data bus
 * Layout change of the audio amplifier to avoid the loudspeaker connector being next to the amplifier IC (which can be awkward if you want to mount a heatsink)
 
-I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6 and System 9 also.
+I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6, System 9 and the compatible Data East machines also.
 
 In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connectors reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
 
