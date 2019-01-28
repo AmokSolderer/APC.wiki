@@ -1,5 +1,5 @@
 # The Arduino Pinball Controller
-
+![APC 2.0](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC.JPG)
 ## Overview
 
 The APC is a controller for Williams pinball machines. It uses an Arduino Due and contains all the circuitry required to run a Williams pinball machine from System 6 to System 11c:
