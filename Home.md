@@ -18,7 +18,7 @@ To see the APC in action take a look at my video:
 
 BK game video
 
-The following picture shows the APC in a Black Knight with the LED Expansion board connected to the Auxiliary hardware interface.
+The following picture shows the APC in a Black Knight with the LED Expansion board connected to the hardware extension interface.
 
 ![Arduino Pinball Controller](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/BKopen.JPG)
 
@@ -30,7 +30,7 @@ The LED expansion board is a self made board to control WS2812 based LED-Strips 
 
 Link hardware section
 
-Basically the aux hardware interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
+Basically the hardware extension interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
 
 ## Current Status (Jan 2019)
 
