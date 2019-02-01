@@ -7,10 +7,10 @@ The APC is a controller for Williams pinball machines. It uses an Arduino Due an
 * Display interface for all corresponding display types
 * 24 Solenoid drivers
 * Lamp matrix drivers for 64 lamps
-* Switch matrix drivers for 64 switches
+* Switch matrix drivers for 64 switches + 8 non matrix switches
 * SD card interface (to store audio files, highscores and settings)
 * Audio amplifier with two channels (to play music and sound effects simultaneously / can be changed to single channel stereo)
-* Hardware extensions interface (the pinout is compatible to the Sound Overlay Solenoid Board used in games like Whirlwind, but it is upgraded a bit to support all kinds of self made hardware)
+* Hardware extensions interface (the pinout is compatible to the Sound Overlay Solenoid Board used in games like Whirlwind, but it is upgraded a bit to support all kind of self made hardware)
 
 To summarize the above it can be said that the APC does replace all CPU, power driver and sound related boards. That means you still need the power supply board and the interconnect boards used by several System 11 games.
 
@@ -51,6 +51,7 @@ Pic Pinbot
 
 ### Software
 
-With the hardware being quite mature, the future work lies mainly in the software. The current status is as follows:
-* 
+The software consists of two parts: the operating system APC.ino which controls the hardware and offers an application interface (API) for the game specific software to use. For an overview of the available API variables and commands please take a look at the
+[APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf).
+
 
