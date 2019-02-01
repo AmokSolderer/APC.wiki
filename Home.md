@@ -56,4 +56,7 @@ The software consists of two parts: the operating system APC.ino which controls 
 
 I have written game codes for my Black Knight and Pinbot. They are still not final, but good enough to have fun with and to use as a reference when writing own code. As a startup guide how to start writing game code I have written a short tutorial in the [wiki](https://github.com/AmokSolderer/APC/wiki) section.
 
+However apart from writing new game code and generating sound samples the following software improvements are pending:
+* Implementation of a better error handler
+* Support for more displays 
 
