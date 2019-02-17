@@ -6,7 +6,9 @@ In some cases a self etched board even requires the assembly of certain componen
 
 # Preparation
 
-If you have a self etched board you should prepare all vias first. There are 18 of them which can easily be found as they're the only 0.6mm drilling points in the [drill map](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Layout/APC-PTH-drl_map.pdf). However one of them can be skipped as it just connects a ground plate on the bottom side with no connection to any pins.
+If you have a self etched board you have to drill a lot of holes first. I have generated a [drilling map](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Layout/APC-PTH-drl_map.pdf) to help you choose the right drill for every hole (of course the 0.81mm holes can be drilled with 0.8mm). After that you should prepare all vias first. There are 18 of them which can easily be found as they're the only 0.6mm drilling points in the drilling map. However one of them can be skipped as it just connects a ground plate on the bottom side with no connection to any pins.
+
+Those who have a professionally manufactured board can skip the preparation and proceed to step 1.
 
 # Step 1
 
