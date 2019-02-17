@@ -1,4 +1,4 @@
-The assembly of this board should be done in steps, as this makes it much easier to find faulty soldering points. I have prepared pictures of the location of the components of each step on the top and bottom side of the board as well as in the schematics.
+The assembly of this board should be done in steps, as this makes it much easier to find faulty soldering points. I have prepared pictures of the location of the components of each step on the top and bottom side of the board as well as in the schematics main page. When a sub-block is marked for assembly in the main page please refer to the [APC schematics](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/APC_schematics.pdf) to see the schematic of this sub-block.
 
 For the assembly it makes quite a difference whether you have a professionally manufactures board with conducting vias or a self etched board. The latter requires to solder vias and component pins on every side they are connected. This is not only cumbersome (for example when connectors pins have connections on the top layer) but also prone to mistakes when you miss a top level connection because it is hidden by an IC.
 
@@ -11,4 +11,14 @@ If you have a self etched board you have to drill a lot of holes first. I have g
 Those who have a professionally manufactured board can skip the preparation and proceed to step 1.
 
 # Step 1
+
+Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD card connector, the audio block and the power connector:
+
+[Schematic of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC_schem_step1.pdf)
+
+[Bottom layer components of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-bot_step1.pdf)
+
+[Top layer components of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step1.pdf)
+
+The only reason I included the audio parts into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
 
