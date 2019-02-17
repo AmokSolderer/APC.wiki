@@ -1,0 +1,3 @@
+The assembly of this board should be done in steps, as this makes it much easier to find faulty soldering points. I have prepared pictures of the location of the components of each step on the top and bottom side of the board as well as in the schematics.
+
+For the assembly it makes quite a difference whether you have a professionally manufactures board with conducting vias or a self etched board. The latter requires to solder vias and component pins on every side they are connected. This is not only cumbersome (for example when connectors pins have connections on the top layer) but also prone to mistakes when you miss a top level connection because it is hidden by the IC.
