@@ -14,11 +14,13 @@ Those who have a professionally manufactured board can skip the preparation and 
 
 Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD card connector, the audio block and the power connector:
 
-[Schematic of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC_schem_step1.pdf)
+[Top level schematic of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC_schem_step1.pdf)
 
 [Bottom layer components of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-bot_step1.pdf)
 
 [Top layer components of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step1.pdf)
 
-The only reason I included the audio parts into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
+The only reason I included the audio block into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
+
+There is a special test software to check the progress during the assembly process.
 
