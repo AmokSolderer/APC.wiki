@@ -22,5 +22,18 @@ Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD 
 
 The only reason I included the audio block into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
 
-There is a special test software to check the progress during the assembly process.
+There is a special test software to check the board after step 1. For this you need to prepare two audio files, one *****************
 
+# Step 2
+
+Step 2 contains the drivers for the data bus, for the blanking signal and all display related stuff:
+
+[Top level schematic of step 2](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC_schem_step2.pdf)
+
+[Bottom layer components of step 2](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-bot_step2.pdf)
+
+[Top layer components of step 2](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step2.pdf)
+
+This step is slightly different for people with self etched boards (without conducting vias). This is because U1 (marked with magenta color) is not needed in this step yet, but some of its solder pads are used as vias for the data bus driver U2. That means, if you have a board without conducting vias you should decide now whether you want to assemble the hardware extensions connector (step 6). If you do want to have it, you should already assemble U1, otherwise you can manually build vias at those pads having wires leading to U2.
+
+ 
