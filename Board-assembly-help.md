@@ -34,6 +34,6 @@ Step 2 contains the drivers for the data bus, for the blanking signal and all di
 
 [Top layer components of step 2](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step2.pdf)
 
-This step is slightly different for people with self etched boards (without conducting vias). This is because U1 (marked with magenta color) is not needed in this step yet, but some of its solder pads are used as vias for the data bus driver U2. That means, if you have a board without conducting vias you should decide now whether you want to assemble the hardware extensions connector (step 6). If you do want to have it, you should already assemble U1, otherwise you can manually build vias at those pads having wires leading to U2.
+This step is slightly different for people with self etched boards (without conducting vias). This is because U1 (marked with magenta color) is not needed in this step yet, but some of its solder pads are used as vias for the data bus driver U2. That means, if you have a board without conducting vias you should decide now whether you want to assemble the hardware extensions connector (step 6). If you do want to have it, you should already assemble U1, otherwise you can manually build vias at those pads of U1 having wires leading to U2.
 
- 
+There's one additional topic to know about using different kinds of displays. For some reason Williams changed the polarity of the display segment signals for the latest System11 displays (those having two rows with 16 alphanumeric characters each). This means that with these boards the segment signal has to be on high level for the corresponding segment not to be lit.
