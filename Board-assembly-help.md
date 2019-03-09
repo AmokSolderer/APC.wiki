@@ -36,4 +36,11 @@ Step 2 contains the drivers for the data bus, for the blanking signal and all di
 
 This step is slightly different for people with self etched boards (without conducting vias). This is because U1 (marked with magenta color) is not needed in this step yet, but some of its solder pads are used as vias for the data bus driver U2. That means, if you have a board without conducting vias you should decide now whether you want to assemble the hardware extensions connector (step 6). If you do want to have it, you should already assemble U1, otherwise you can manually build vias at those pads of U1 having wires leading to U2.
 
-There's one additional topic to know about using different kinds of displays. For some reason Williams changed the polarity of the display segment signals for the latest System11 displays (those having two rows with 16 alphanumeric characters each). This means that with these boards the segment signal has to be on high level for the corresponding segment not to be lit.
+There's one additional topic to know about using different kinds of displays. For some reason Williams changed the polarity of the display segment signals for the latest System11 displays (those having two rows with 16 alphanumeric characters each). This means that with these boards the segment signal has to be on _high_ level for the corresponding segment _not_ to be lit. As the APC disables the outputs of the latches generating the display signals during the update cycle, the corresponding signals are pulled to the _off_ level by the resistor networks RR2 - RR5. I have therefore put the jumper JP1 at the supply pins of these resistor networks. For displays with 2x 16 alphanumeric characters pin2 of this jumper must be shorted to +5V, for all other kinds of displays it must be shorted to GND.
+
+
+***
+
+***
+
+***
