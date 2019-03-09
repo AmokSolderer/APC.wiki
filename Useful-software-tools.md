@@ -1,3 +1,3 @@
 I have written some perl scripts to do certain APC related work.
 
-* Sound converter
+* [AudioSave.pl](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/AudioSave.pl) is a data converter that must be used to convert WAV files to a format that can directly be handled by the Arduino. It looks for a 16bit WAV mono file named Data.wav and generates a file Data.bin from it. Basically it skips the header and converts the 16bit signed values of the WAV file to 12bit unsigned for the DAC of the DUE. I recommend to use 
