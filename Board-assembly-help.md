@@ -22,7 +22,11 @@ Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD 
 
 The only reason I included the audio block into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
 
-There is a special test software to check the board after step 1. For this you need to prepare two audio files, one *****************
+There is a special test software to check the board after step 1. For this you need to use the [AudioSave.pl](https://github.com/AmokSolderer/APC/wiki/Useful-software-tools) tool to prepare two audio files, one named Music.bin which should be several minutes long and one just a few seconds long named Sound.bin. Store them on the SD Card and 
+program [APC_SoundCheck](https://github.com/AmokSolderer/APC/tree/master/DOC/Software/APC_SoundCheck) into the DUE.
+For this program you should use the manual volume control (the old turning knob) on connector 10J4 for System 7 which is 1J16 for System11.
+
+After the system has started you should hear Music.bin playing and on top of that Sound.bin repeated every 10 seconds.
 
 # Step 2
 
