@@ -84,7 +84,7 @@ Solenoid drivers:
 
 [Top layer components of step 5](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step5.pdf)
 
-Remember to check for supply shorts before putting the board into your machine. Again I recommend not to connect any solenoid related connector except of _Solenoid GND_ at first. Use your logic probe instead to check all solenoid driver pins first. They should all be high-Z (no lamp lit on the logic probe). Do not proceed if one of the pins is stuck low (driver to GND is on) as this will fry your coil. 
+Remember to check for supply shorts before putting the board into your machine. Again I recommend not to connect any solenoid related connector except of _Solenoid GND_ at first. Use your logic probe instead to check all solenoid driver pins first. They should all be high-Z (no lamp lit on the logic probe). Do not proceed if one of the pins is stuck low (driver to GND is permanently on) as this will fry your coil. 
 
 # Step 6
 
