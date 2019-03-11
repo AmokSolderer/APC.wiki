@@ -72,6 +72,8 @@ Lamps are next:
 
 Remember to check for supply shorts before putting the board into your machine. I recommend not to connect all lamp related connectors at first, except of _Lamp GND_. Then supply _Lamp B+_ with 5V instead of 18 and use an oscilloscope or a logic probe together with a 100 ohms pull-down resistor to check all pins of the _Lamp Strobe_ connector for the strobe pulses. Do not proceed if one pin is stuck on as this can damage your light bulbs.
 
+When this test has been passed you can connect all connectors and use the lamp test to check whether all lamps are working.
+
 # Step 5
 
 Solenoid drivers:
