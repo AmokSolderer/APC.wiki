@@ -26,28 +26,21 @@ A short video with this setup can be found here
 
 LED video
 
-The LED expansion board is a self made board to control WS2812 based LED-Strips with the APC. In this case it's used just as an example. For more information about this board please refer to corresponding section in the WIKI.
-
-Link hardware section
+The LED expansion board is a self made board to control WS2812 based LED-Strips with the APC. In this case it's used just as an example. For more information about this board please refer to the [hardware section](https://github.com/AmokSolderer/APC/tree/master/DOC/Hardware) in the WIKI.
 
 Basically the hardware extensions interface is an 8 bit bus with several enable signals which can be used for all kinds of additional hardware.
 
-## Current Status (Jan 2019)
+## Current Status (March 2019)
 
 ### Hardware
 
-The APC revision you see in the pictures and videos is 2.0 which had issues with the reset circuit and was therefore reworked to 2.1. Even though this works flawlessly for more than a year now, I am about to built one board of APC revision 2.2.
-
-The changes are minor:
-* Lamp driver changed to cut down the parts list by one IC and a resistor network
-* Layout change to improve the EMI robustness of the data bus
-* Layout change of the audio amplifier to avoid the loudspeaker connector being next to the amplifier IC (which can be awkward if you want to mount a heatsink)
+The APC hardware status is mature. I have version 2.0 in use for more than a year now without anything to complain about. Beginning of march 2019 I built a version 2.1 board which spared some components and had some slight layout changes. The version in the [hardware section](https://github.com/AmokSolderer/APC/tree/master/DOC/Hardware) is 2.2 which has just one capacitor changed to SMD and the corresponding line removed.
 
 I have tested the APC in a Black Knight (System 7) and a Pinbot (System 11a), but I checked the connector pinouts and it should work with System 6, System 9 and the compatible Data East machines also.
 
 In the Pinbot I had to cut some cable ties and open up the wiring harness a bit in order to make the cable connectors reach their corresponding counterparts on the board. This is necessary as the APC is much smaller than the original circuit boards and the location of the connectors differs from System6 to System11.
 
-Pic Pinbot
+![Pic Pinbot](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Pinbot.JPG)
 
 ### Software
 
