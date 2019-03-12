@@ -49,17 +49,20 @@ The software consists of two parts: the operating system APC.ino which controls 
 
 I have written game codes for my Black Knight and Pinbot. They are still not final, but good enough to have fun with and to use as a reference when writing own code. As a startup guide how to start writing game code I have written a short tutorial in the [wiki](https://github.com/AmokSolderer/APC/wiki) section.
 
-## Why this page?
-
-Basically this is a private fun project for me and some friends and it was never meant to go public. However, after a while I realized that the APC offers much more potential than I could handle. In the end designing new rules, finding good sounds and putting it all in software with the necessary polish that makes for a great new game requires a completely different skill set than building a board and doing some programming. Therefore I decided to go public and see if there are people out there who might have a lot of great ideas and are just lacking a board to realize them.
-
 ### To Do
 
 My next step is to put the APC in a Rollergames. This will require three cables to be extended a bit, since the auxiliary boards of this System11c machine makes the wiring quite inflexible and these three cable are just too short.
 
 However apart from writing new game code and generating sound samples the following software improvements are pending:
-* Implementation of a better error handler
-* Support for more displays 
-### If you want to participate
 
-you'll need a board
+* Implementation of a better error handler
+* Support for more displays (The displays of the Rollergames require some changes to the software)
+* Support for PinMame to run the original Eprom Software on a PC and use the APC just as an interface to the machine. With this, the APC could also be used as a replacement for old boards.
+
+## Why this page?
+
+Basically this is a private fun project for me and some friends and it was never meant to go public. However, after a while I realized that the APC offers much more potential than I could handle. In the end designing new rules, finding good sounds and putting it all in software with the necessary polish that makes for a great new game requires a completely different skill set than building a board and doing some programming. Therefore I decided to go public and see if there are people out there who might have a lot of great ideas and are just lacking a basis to work on.
+ 
+## If you want to participate
+
+I'm afraid you'll need a board first and I'm not going to sell them. But I have tried to make it as
