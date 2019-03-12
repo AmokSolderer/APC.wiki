@@ -63,6 +63,8 @@ However apart from writing new game code and generating sound samples the follow
 
 Basically this is a private fun project for me and some friends and it was never meant to go public. However, after a while I realized that the APC offers much more potential than I could handle. In the end designing new rules, finding good sounds and putting it all in software with the necessary polish that makes for a great new game requires a completely different skill set than building a board and doing some programming. Therefore I decided to go public and see if there are people out there who might have a lot of great ideas and are just lacking a basis to work on.
  
-## If you want to participate
+## Feedback
+
+EDIT
 
 I'm afraid you'll need a board first and I'm not going to sell them. But I have tried to make it as
