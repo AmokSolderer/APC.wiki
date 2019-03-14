@@ -14,17 +14,15 @@ The APC is a controller for Williams pinball machines. It uses an Arduino Due an
 
 To summarize the above it can be said that the APC does replace all CPU, power driver and sound related boards. That means you still need the power supply board and the interconnect boards used by several System 11 games.
 
-To see the APC in action take a look at my video:
-
-BK game video
+To see the APC in action take a look at my [Black Knight game video](https://youtu.be/N5ipyHBKzgs)
 
 The following picture shows the APC 2.0 in a Black Knight with the LED Expansion board connected to the hardware extensions interface.
 
 ![Arduino Pinball Controller](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/BKopen.JPG)
 
-A short video with this setup can be found here
+A short video with this setup can be found here : 
 
-LED video
+[Hardware extensions interface video](https://youtu.be/8BnVTpKq-2Y)
 
 The LED expansion board is a self made board to control WS2812 based LED-Strips with the APC. In this case it's used just as an example. For more information about this board please refer to the [hardware section](https://github.com/AmokSolderer/APC/tree/master/DOC/Hardware) in the WIKI.
 
