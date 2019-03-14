@@ -65,8 +65,8 @@ Basically this is a private fun project for me and some friends and it was never
 
 Feedback is very important for me, because if there is none I must assume that nobody is interested in this project and that I can stop to bother with additional documentation or selecting a board manufacturer.
 
-**So if you're interested please leave a post in the Arduino Forum.**
+**So if you're interested please leave a post in the Arduino Forum (link coming soon).**
 
+## How to get a board?
 
-
-I'm afraid you'll need a board first and I'm not going to sell them. But I have tried to make it as
+I'm sorry, but I'm not going to sell them. However, I have tried to put the required information for building a board and using the software to the [APC wiki](https://github.com/AmokSolderer/APC/wiki/Home)
