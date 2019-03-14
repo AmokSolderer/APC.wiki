@@ -63,6 +63,8 @@ Basically this is a private fun project for me and some friends and it was never
  
 ## Feedback
 
-EDIT
+Feedback is very important for me, because if there is none I must assume that nobody is interested in this project and that I can stop to bother with additional documentation or selecting a board manufacturer.
+
+**So if you're interested please leave a post in the Arduino Forum. **
 
 I'm afraid you'll need a board first and I'm not going to sell them. But I have tried to make it as
