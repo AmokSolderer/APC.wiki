@@ -1,6 +1,26 @@
 #How to start
 
+## The Components
+
 Good news first, the APC is quite cheap. As you can see in the [Bill of Materials](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/BOM.pdf), the price for the electronic components to build this board is about 35€ (Jan 2019). To get the final price you have to add the Arduino DUE, all the Molex connectors and the board itself. I didn't add these prices to the BOM, because they differ a lot depending on where you buy. You can get an Arduino for more than 40€ or you can buy a cheap one from China, same for the Molex connectors.
 
-I have chosen the german electronics retailer Reichelt.de to help you find the right components (don't be confused they have order numbers with characters). Almost all of this is standard TTL and some driver stuff which should be available almost everywhere. There were only two ICs that Reichelt didn't sell: the 74HCT154 and the 74FST3244. The former is still standard and big retailers like Farnell have it, the latter is available at eBay for a very reasonable price. If that changes one day I might use a SN74BCT757 instead which would mean to change the layout to fit a SMD footprint, as this device seems to be available as SMD only. However, if you only want to use the APC in later System11 machines you don't have to bother with the 74FST3244, since this IC is needed to select the special solenoid switches and these machines don't have them any more. If you have such a machine then connector 1J18 is not in use.
+I have chosen the german electronics retailer Reichelt.de to help you find the right components (don't be confused they have order numbers with characters). Almost all of this is standard TTL and some driver stuff which should be available almost everywhere. There were only two ICs that Reichelt didn't sell: the 74HCT154 and the 74FST3244. The former is still standard and big retailers like Farnell have it, the latter is available at eBay for a very reasonable price. If that changes one day I might use a SN74BCT757 instead which would mean to change the layout to fit a SMD footprint, as this device seems to be available as SMD only. However, if you only want to use the APC in later System11 machines you don't have to bother with the 74FST3244, since this IC is just needed to select the special solenoid switches and these machines don't have them any more. If you have such a machine then connector 1J18 is not in use.
+
+## The board
+
+All the required data to build a board is in the [Layout section](https://github.com/AmokSolderer/APC/tree/master/DOC/Hardware/Layout).
+
+The first decision to make is whether to etch the board by yourself or buy one from a professional manufacturer. The problem with the manufacturers is that they need at least an order of five boards to come up with a reasonable price, so please leave some feedback at the Arduino Forum - if enough people are interested I might order some manufactured boards. If you want to order by yourself, you're welcome. The manufacturer will need the Gerber files .gbr for the front and the bottom side, as well as the Excellon .drl file for drilling all of the holes.
+
+If you prefer to etch the board you'll need the .svg files. I use GIMP to print them on transparencies which I use for  exposition. There's also a drl-map.pdf in the folder to show you which holes have to be drilled with which drill.
+
+## Preparation
+
+For using SD cards with the APC an adapter is needed. It can be build very easily by just using a micro SD adapter and soldering a pin row beneath it.
+
+Foto Adapter
+
+## The assembly
+
+The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
 
