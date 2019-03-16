@@ -32,14 +32,13 @@ For later games featuring auxiliary power and interconnect boards there is no wa
 
 Foto Rollergames
 
+## Software
+
+To run the software you need at least the Arduino IDE with the SPI and the SdFat library installed.
+
+For the first try you should just use the software as it is. Even if it doesn't fit to your game it should be enough to test the board, as it is described in the Board assembly help. 
+
 ## The assembly
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
-
-## Software
-
-For the first try you should just use the software as it is. Even if it doesn't fit to your game it should be enough to test the board, as it is described in the Board assembly help.
-
-
-
 
