@@ -38,6 +38,8 @@ To run the software you need at least the Arduino IDE with the SPI and the SdFat
 
 For the first try you should just use the software as it is. Even if it doesn't fit to your game it should be enough to test the board, as it is described in the Board assembly help. 
 
+Later when you want to do your own game code take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code turorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
+
 ## The assembly
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
