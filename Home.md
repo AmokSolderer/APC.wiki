@@ -52,3 +52,7 @@ If the board works you can start to write a software for your machine, so take a
 
 In order to make the APC play sounds and music you have to prepare the files first with the AudioSave tool and put them on the SD card (see the [useful software tools](https://github.com/AmokSolderer/APC/wiki/Useful-software-tools) page for details). I haven't put any sound files on this pages, because I'm not sure about the legal situation concerning the original Williams Sounds. To avoid annoying error messages about missing sound files, the BlackKnight.ino version in this project does not feature any sound currently (except for some test sounds in the test mode which you have to provide on the SD card). That means you have to generate your own files and add the commands to your code. The Pinbot.ino on the other hand has sound commands included which is meant as an example how to use it, but without the necessary files it will of course result in the above mentioned error messages. The names of the sound files in the Pinbot code have BS_M or BS_S as a prefix depending on whether it is a sound or music file.
 
+## Settings
+
+Press the Advance button with Up/Down in Up position to enter the settings (with Up/Down in Down position this will enter the test mode). Then press Advance to select System or Game settings and confirm with the game start button. The system settings are defined in the APC.ino and therefore the same for all games while the game settings depend on the game being selected. Both settings are stored on the SD card when changed.
+
