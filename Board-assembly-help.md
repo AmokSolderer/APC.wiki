@@ -2,7 +2,7 @@ The assembly of this board should be done in steps, as this makes it much easier
 
 For the assembly it makes quite a difference whether you have a professionally manufactures board with conducting vias or a self etched board. The latter requires to solder vias and component pins on every side they are connected. This is not only cumbersome (for example when connectors pins have connections on the top layer) but also prone to mistakes when you miss a top level connection because it is hidden by an IC.
 
-In some cases a self etched board even requires the assembly of certain components even though they are not required for the current step yet, but they are needed as vias. I have pointed out these situation in my description of the corresponding assembly steps.
+In some cases a self etched board even requires the assembly of certain components even though they are not required for the current step yet, but they are needed as vias. I have pointed out these situations in my description of the corresponding assembly steps.
 
 # Preparation
 
