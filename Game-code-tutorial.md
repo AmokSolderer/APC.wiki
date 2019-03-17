@@ -2,7 +2,8 @@
 ***
 # How to create my own game code?
 
-Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested it with an existing game software and now you‘re keen to write your own stuff. This document will use the generation of a new Pinbot code sheet as an example to explain how to do so.
+Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested it with an existing game software and now you‘re keen to write your own stuff. This document will use the generation of a new Pinbot code sheet as an example to explain how to do so. Please use the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview about the available commands and variables.
+
 ## 1 Adding a new codesheet
 First of all create a new .ino file in the APC folder. In my case I create the file Pinbot.ino in the APC folder where APC.ino and BlackKnight.ino are already present.
 ### 1.1 The GameDefinition structure
