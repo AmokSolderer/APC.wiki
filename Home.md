@@ -34,15 +34,21 @@ For later games featuring auxiliary power and interconnect boards there is no wa
 
 ![APC_Rollergames](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Rollergames.JPG)
 
-## Software
+## IDE
 
 To run the software you need at least the Arduino IDE with the SPI and the SdFat library installed.
 
-For the first try you should just use the software as it is. Even if it doesn't fit to your game it should be enough to test the board, as it is described in the Board assembly help. 
-
-Later when you want to do your own game code take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code tutorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
+For the first try you should just use the software as it is. It will start in Black Knight mode by default which should be enough to test the board, as it is described in the Board assembly help. 
 
 ## The assembly
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
+
+## Software
+
+If the board works you can start to write a software for your machine, so take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code tutorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
+
+## Sound
+
+In order to make the APC play sounds and music you have to prepare the files first with the AudioSave tool and put them on the SD card (see the [useful software tools](https://github.com/AmokSolderer/APC/wiki/Useful-software-tools) page for details. I haven't put any sound files on this pages, because I'm not sure about the legal situation concerning the original Williams Sounds. To avoid annoying error messages about missing sound files, the BlackKnight.ino version in this project does not feature any sound currently (except for some test sounds in the test mode which you have to provide on the SD card). That means you have to generate your own files and add the commands to your code. The Pinbot.ino on the other hand has sound commands included which is meant as an example how to use it, but will of course result in the above mentioned error messages. The names of the sound files in the Pinbot code have BS_M or BS_S as a prefix depending on whether it is a sound or music file.
 
