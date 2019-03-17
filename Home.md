@@ -22,7 +22,7 @@ If you prefer to etch the board you'll need the .svg files. I use GIMP to print 
 
 For using SD cards with the APC an adapter is needed. It can be build very easily by just using a micro SD adapter and soldering a pin row beneath it.
 
-Foto Adapter
+![SD adapter](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/SDadapter.JPG)
 
 This adapter must then be plugged into the SD card connector P8 of the APC. The orientation must be to make the adapter point away from the Arduino. Look at the photos of the APC inside of my machines if you're unsure about the orientation.
 
@@ -32,7 +32,7 @@ For some System11 games you'll need to extend some cables to make them fit to th
 
 For later games featuring auxiliary power and interconnect boards there is no way to prevent this. For a System11c machine like Rollergames you have to extend the cables to the power connector 1J17, the lamp strobe connector 1J7 and one of the solenoid drivers 1J19. For the flipper drivers (second part of 1J19) it's enough to cut some cable ties. The result looks like this:
 
-Foto Rollergames
+![APC_Rollergames](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Rollergames.JPG)
 
 ## Software
 
