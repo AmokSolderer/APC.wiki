@@ -23,7 +23,7 @@ Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD 
 The only reason I included the audio block into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
 
 There is a special test software to check the board after step 1. For this you need to use the [AudioSave.pl](https://github.com/AmokSolderer/APC/wiki/Useful-software-tools) tool to prepare two audio files, one named Music.bin which should be several minutes long and one just a few seconds long named Sound.bin. Store them on the SD Card and 
-program [APC_SoundCheck](https://github.com/AmokSolderer/APC/tree/master/DOC/Software/APC_SoundCheck) into the DUE.
+upload [APC_SoundCheck](https://github.com/AmokSolderer/APC/tree/master/DOC/Software/APC_SoundCheck) into the DUE.
 For this program you should use the manual volume control (the old turning knob) on connector 10J4 for System 7 which is 1J16 for System11.
 
 After the system has started you should hear Music.bin playing and on top of that Sound.bin repeated every 10 seconds. In case of problems you can check the serial interface for messages, but you have to set it to 115200 baud first.
@@ -44,7 +44,7 @@ There's one additional topic to know about using different kinds of displays. Fo
 
 Remember to check for supply shorts before putting the board into your machine.
 
-If you have used APC_SoundCheck after step 1, you have to program the normal APC software now to see any display messages. However, the messages may still be not 100% OK in case the currently selected game doesn't match to your kind of display, but it should be sufficient to check whether it works or not. 
+If you have used APC_SoundCheck after step 1, you have to upload the normal APC software now to see any display messages. However, the messages may still be not 100% OK in case the currently selected game doesn't match to your kind of display, but it should be sufficient to check whether it works or not. 
 
 # Step 3
 
