@@ -1,12 +1,14 @@
 # How to start
 
+First you should know what you're dealing with, so take a look at the [APC schematics](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/APC_schematics.pdf). I have tried to design the hardware simple and straightforward, that means with a bit of hardware knowledge it shouldn't be a problem for you to understand how it works.
+
+However, the APC is only suited for you if you have that necessary knowledge of electronics, because you can easily damage you precious pinball machine when you don't do things right. You should at least own a logic probe to do some basic tests as described in the assembly help. After the board is done you have to deal with the software, so some experience in C is needed as well.
+
 ## The Components
 
-Good news first, the APC is quite cheap. As you can see in the [Bill of Materials](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/BOM.pdf), the price for the electronic components to build this board is about 35€ (Jan 2019). To get the final price you have to add the Arduino DUE, all the Molex connectors and the board itself. I didn't add these prices to the BOM, because they differ a lot depending on where you buy. You can get an Arduino for more than 40€ or you can buy a cheap one from China, same for the Molex connectors.
+Now some good news - the APC is quite cheap. As you can see in the [Bill of Materials](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/BOM.pdf), the price for the electronic components to build this board is about 35€ (Jan 2019). To get the final price you have to add the Arduino DUE, all the Molex connectors and the board itself. I didn't add these prices to the BOM, because they differ a lot depending on where you buy. You can get an Arduino for more than 40€ or you can buy a cheap one from China, same for the Molex connectors.
 
 I have chosen the german electronics retailer Reichelt.de to help you find the right components (don't be confused as they have order numbers with characters). Almost all of this is standard TTL and some driver stuff which should be available almost everywhere. There were only two ICs that Reichelt didn't sell: the 74HCT154 and the 74FST3244. The former is still standard and big retailers like Farnell have it, the latter is available at eBay for a very reasonable price. If that changes one day I might use a SN74BCT757 instead which would mean to change the layout to fit a SMD footprint, as this device seems to be available as SMD only. However, if you only want to use the APC in later System11 machines you don't have to bother with the 74FST3244, since this IC is just needed to select the special solenoid switches and these machines don't have them any more. If you have such a machine then connector 1J18 is not in use.
-
-Now a word of caution - the APC is only suited for you if you have some basic knowledge of electronics, because you can easily damage you precious pinball machine when you don't do things right. You should at least own a logic probe to do some basic tests as described in the assembly help. After the board is done you have to deal with the software, so some experience in C is needed as well.
 
 ## The board
 
