@@ -42,7 +42,7 @@ For later games featuring auxiliary power and interconnect boards there is no wa
 
 To run the software you need at least the Arduino IDE with the SPI and the SdFat library installed.
 
-For the first try you should just use the software as it is. It will start in Black Knight mode by default which should be enough to test the board, as it is described in the Board assembly help. 
+For the first try you should just use the software as it is. It will start in Base Code mode by default which should be enough to test the board, as it is described in the Board assembly help. 
 
 ## The assembly
 
@@ -51,6 +51,8 @@ The assembly should be done in steps with each one being followed by a functiona
 ## Software
 
 If the board works you can start to write a software for your machine, so take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code tutorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
+
+Use the BaseCode.ino to start from. At the beginning of this file there are some settings which need to be adapted to your game. When this basic setup works you can copy the file and use it as a base for your own game program. Remember to change all BC_ prefixes to those of your own game or you will get compilation errors.
 
 ## Sound
 
