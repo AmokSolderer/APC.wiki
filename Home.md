@@ -16,9 +16,9 @@ I have chosen the german electronics retailer Reichelt.de to help you find the r
 
 All the required data to build a board is in the [Layout section](https://github.com/AmokSolderer/APC/tree/master/DOC/Hardware/Layout).
 
-The first decision to make is whether to etch the board by yourself or buy one from a professional manufacturer. The problem with the manufacturers is that they need at least an order of five boards to come up with a reasonable price, so please leave some feedback at the Arduino Forum - if enough people are interested I might order some manufactured boards. If you want to order by yourself, you're welcome. The manufacturer will need the Gerber files .gbr for the front and the bottom side, as well as the Excellon .drl file for drilling all of the holes.
+The first decision to make is whether to etch the board by yourself or buy one from a professional manufacturer. The problem with the manufacturers is that they need at least an order of five boards to come up with a reasonable price, so please leave some feedback at the Arduino Forum - if enough people are interested I might order some manufactured boards. If you want to order by yourself, you're welcome. The manufacturer will need the APC_Gerber.zip file.
 
-If you prefer to etch the board you'll need the .svg files. I use GIMP to print them on transparencies which I use for  exposition. There's also a drl-map.pdf in the folder to show you which holes have to be drilled with which drill.
+If you prefer to etch the board you'll need the .svg files. I use GIMP to print them on transparencies which I use for  exposition. There's also a APC-drl_map.pdf in the folder to show you which holes have to be drilled with which drill.
 
 ## Preparation
 
