@@ -44,6 +44,8 @@ To run the software you need at least the Arduino IDE with the SPI and the SdFat
 
 For the first try you should just use the software as it is. It will start in Base Code mode by default which should be enough to test the board, as it is described in the Board assembly help. 
 
+Note that you have to change some settings at the beginning of BaseCode.ino to adapt it to your machine. Most settings should be self-explanatory, but BC_SolTimes[32] probably isn't. In this array the default times of all solenoids are stored in ms. For Sys11 machines the first 8 entries are representing the A coils (A/C relay in state 'A'), followed by 16 entries for the non A/C coils (9 to 24 - with 23 and 24 being the flipper finger enable switches) and the last 8 entries are for the 'C' solenoids. A 'zero' settings means that the corresponding coil can be turned on permanently. Normally this should only be done for the flipper finger enables and relays, as normal coils will burn when being turned on too long.
+
 ## The assembly
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
@@ -52,9 +54,7 @@ The assembly should be done in steps with each one being followed by a functiona
 
 If the board works you can start to write a software for your machine, so take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code tutorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
 
-Use the BaseCode.ino to start from. At the beginning of this file there are some settings which need to be adapted to your game. When this basic setup works you can copy the file and use it as a base for your own game program. Remember to change all BC_ prefixes to those of your own game or you will get compilation errors.
-
-Note that you have to change some settings at the beginning of BaseCode.ino to adapt it to your machine. Most settings should be self-explanatory, but BC_SolTimes[32] probably isn't. In this array the default times of all solenoids are stored in ms. For Sys11 machines the first 8 entries are representing the A coils (A/C relay in state 'A'), followed by 16 entries for the non A/C coils (9 to 24 - with 23 and 24 being the flipper finger enable switches) and the last 8 entries are for the 'C' solenoids. A 'zero' settings means that the corresponding coil can be turned on permanently. Normally this should only be done for the flipper finger enables and relays, as normal coils will burn when being turned on too long.
+Use the BaseCode.ino you have adapted to your game to start with. When this basic setup works you can copy the file and use it as a base for your own game program. Remember to change all BC_ prefixes to those of your own game or you will get compilation errors.
 
 ## Sound
 
