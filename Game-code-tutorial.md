@@ -2,21 +2,19 @@
 ***
 # How to create my own game code?
 
-Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested it with an existing game software and now you‘re keen to write your own stuff. This document will use the generation of a new Pinbot code sheet as an example to explain how to do so. Please use the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview about the available commands and variables.
+Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested the adapted BaseCode.ino as described in the [main WIKI](https://github.com/AmokSolderer/APC/wiki) and now you‘re keen to write your own stuff. This document will use the generation of a new Rollergames code sheet as an example to explain how to do so. Please use the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview about the available commands and variables.
 
 ## 1 Adding a new codesheet
-First of all create a new .ino file in the APC folder. In my case I create the file Pinbot.ino in the APC folder where APC.ino and BlackKnight.ino are already present.
+First of all copy your modified BaseCode.ino and rename it to a new .ino file in the APC folder. In my case I create the file Rollergames.ino in the APC folder where APC.ino, BlackKnight.ino and so on are already present. Then change all BC_ prefixes to those of your own game or you will get compilation errors. For the Rollergames, I change them all to RG_.
 ### 1.1 The GameDefinition structure
-Then copy the GameDefinition structure from any existing game code and change the prefixes to match your game. For the Pinbot I choose the prefix PB and my structure looks like this:
-
-    const struct GameDef PB_GameDefinition = {
-	  PB_setList,			// GameSettingsList
-	  (byte*)PB_defaults,		// GameDefaultsPointer
-	  "PB_SET.APC",		        // GameSettingsFileName
-	  "PBSCORES.APC",		// HighScoresFileName
-	  PB_AttractMode,		// AttractMode
-	  PB_SolTimes};		        // Default activation times of solenoids
-
+After changing all the prefixes, my GameDefinition structure looks like this:
+`struct GameDef RG_GameDefinition = {
+ RG_setList,																				// GameSettingsList
+		(byte*)RG_defaults,																// GameDefaultsPointer
+		"RG_SET.BIN",																			// GameSettingsFileName
+		"RG_SCORE.BIN",																		// HighScoresFileName
+		RG_AttractMode,																		// AttractMode
+		RG_SolTimes};																			// Default activation times of solenoids`
 Every game has its own highscore and settings file to be stored on the SD card. The two filenames  tell the system which names to use. They can be chosen freely as long as they don‘t exceed 8 characters. The other variables have to be defined as follows.
 ### 1.2 Changing the settings menu
 PB_setList has to be a list of SettingTopic structures. They determine how the game settings menu of my Pinbot machine will look like and how these settings will be handled. At the moment the only  meaningful Pinbot adjustment that comes to my mind is the down time of the drop targets until they reset. That means my settings list looks like this:
