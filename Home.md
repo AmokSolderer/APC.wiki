@@ -38,7 +38,7 @@ For later games featuring auxiliary power and interconnect boards there is no wa
 
 ![APC_Rollergames](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Rollergames.JPG)
 
-## IDE
+## Software preparation
 
 To run the software you need at least the Arduino IDE with the SPI and the SdFat library installed.
 
@@ -50,7 +50,7 @@ Note that you have to change some settings at the beginning of BaseCode.ino to a
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
 
-## Software
+## Own software
 
 If the board works you can start to write a software for your machine, so take a look at the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview of the API and use the [Game code tutorial](https://github.com/AmokSolderer/APC/wiki/Game-code-tutorial) to become familiar with it.
 
