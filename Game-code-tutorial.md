@@ -8,32 +8,35 @@ Let‘s assume you just built your own APC board and put it in your pinball mach
 First of all copy your modified BaseCode.ino and rename it to a new .ino file in the APC folder. In my case I create the file Rollergames.ino in the APC folder where APC.ino, BlackKnight.ino and so on are already present. Then change all BC_ prefixes to those of your own game or you will get compilation errors. For the Rollergames, I change them all to RG_.
 ### 1.1 The GameDefinition structure
 After changing all the prefixes, my GameDefinition structure looks like this:
-`struct GameDef RG_GameDefinition = {
- RG_setList,																				// GameSettingsList
-		(byte*)RG_defaults,																// GameDefaultsPointer
-		"RG_SET.BIN",																			// GameSettingsFileName
-		"RG_SCORE.BIN",																		// HighScoresFileName
-		RG_AttractMode,																		// AttractMode
-		RG_SolTimes};																			// Default activation times of solenoids`
+
+    struct GameDef RG_GameDefinition = {
+        RG_setList,                           // GameSettingsList
+        (byte*)RG_defaults,                   // GameDefaultsPointer
+        "RG_SET.BIN",                         // GameSettingsFileName
+        "RG_SCORE.BIN",                       // HighScoresFileName
+        RG_AttractMode,                       // AttractMode
+        RG_SolTimes};                         // Default activation times of solenoids
+
 Every game has its own highscore and settings file to be stored on the SD card. The two filenames  tell the system which names to use. They can be chosen freely as long as they don‘t exceed 8 characters. The other variables have to be defined as follows.
 ### 1.2 Changing the settings menu
-PB_setList has to be a list of SettingTopic structures. They determine how the game settings menu of my Pinbot machine will look like and how these settings will be handled. At the moment the only  meaningful Pinbot adjustment that comes to my mind is the down time of the drop targets until they reset. That means my settings list looks like this:
+RG_setList has to be a list of SettingTopic structures. They determine how the game settings menu of my Rollergames machine will look like and how these settings will be handled. As an example there is a 'God Mode' defined in the Base Code settings (whatever this might be, but it can't harm to have one). I leave it as it is, which makes my settings list look like this:
 
-    struct SettingTopic PB_setList[4] = {{"DROP TG TIME  ",HandleNumSetting,0,3,10},
-       {"RESTOREDEFAULT",RestoreDefaults,0,0,0},
-       {"  EXIT SETTNGS",ExitSettings,0,0,0},
-       {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}};
+    struct SettingTopic RG_setList[5] = {{"  GOD   MODE  ",HandleBoolSetting,0,0,0}, // defines the game specific settings
+		{" RESET  HIGH  ",RG_ResetHighScores,0,0,0},
+		{"RESTOREDEFAULT",RestoreDefaults,0,0,0},
+		{"  EXIT SETTNGS",ExitSettings,0,0,0},
+		{"",NULL,0,0,0}};
 
-As we want to adjust a numerical value, we define HandleNumSetting as the subroutine to be called when the value is being changed. Furthermore we have to enter the limits for this adjustment (3s and 10s).  
+As you can only turn this mode on or off, we define it as a boolean setting (for more details on settings refer to the SelSetting command in the APC_Software_Reference). 
 The „Restore Defaults“ and „Exit Settings“ topics are probably self explaining and the last one filled with zeros is necessary to indicate the end of the list.  
 Now that we have defined the game settings menu we also need the corresponding setting values. The APC software uses an array of 64 byte to store those values:
 
     byte game_settings[64];		// game settings to be stored on the SD
 
-When a SD card is detected during startup and a file with the name specified above is found (PB_SET.APC) then its content is read into the game_setting array. If a file could not be found the pointer on position 2 of the game definition (PB_defaults) is used to read the default values. These values are also used if you choose Restore Default in the game settings menu.  
-For me it means copying the _defaults array of another game and changing the prefix to PB.
+When a SD card is detected during startup and a file with the name specified above is found (RG_SET.BIN) then its content is read into the game_setting array. If a file could not be found the pointer on position 2 of the game definition (RG_defaults) is used to read the default values. These values are also used if you choose Restore Default in the game settings menu.  
+As I want to have to non-god mode as default, I can leaves the array as it is: 
 
-    const byte PB_defaults[64] = {5,0,0,0,0,0,0,0,		// game default settings
+    const byte RG_defaults[64] = {0,0,0,0,0,0,0,0,		// game default settings
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0,
@@ -42,19 +45,21 @@ For me it means copying the _defaults array of another game and changing the pre
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0};
 
-The 5 at the beginning is the default value of our drop target time. The default values have to be in the same order as the elements in PB_setList.  
+The default values have to be in the same order as the elements in PB_setList.  
 If you want to know more about the settings system, please refer to the APC_setList in APC.ino, since the SettingTopic structure is also used for the system settings. That means you can find all the stuff mentioned above again in the APC.ino file with some real content and APC_ as the prefix. 
 ### 1.3 Adding a new game
-The next topic of my game definition tells the system how to enter the game code. Since a normal game starts with the attract mode, the corresponding pointer is named PB_AttractMode. For starters I just display some text in the display to show that it works. 
+The next topic of my game definition tells the system how to enter the game code. Since a normal game starts with the attract mode, the corresponding pointer is named RG_AttractMode. For starters just uncomment the RG_AttractMode copied from the Base Code and change it to this:  
 
-    void PB_AttractMode() {
+    void RG_AttractMode() {
 	  DispRow1 = DisplayUpper;
 	  DispRow2 = DisplayLower;
-	  WriteUpper("THE APC PINBOT");}
+	  WriteUpper("MY NEW GAME     ");}
 
 The last topic of my new game definition is the PB_SolTimes. This is quite important as it tells the system what is the default turn on time for each solenoid in milliseconds.  
 To understand the importance of this just remember that we have different kinds of solenoids in a pinball machine and that motors, magnets and flashers are also handled by the solenoid drivers. Strictly spoken this solenoid times should be set before you even activate your solenoids for the first time because otherwise you won‘t be able to test them properly. However for the beginning you can fill all values with 30 which is not enough to really activate a motor or a magnet but at least you won‘t have any burnt coils because of the turn on times being too long.  
-For my pinbot I choose 500ms for all flashers, 999ms for motors and relays. For solenoids 30ms is a good value to start and if you want more power try it with 50ms. The ramp down solenoid is a very small one and needs 200ms to bring the ramp down properly.
+For my Rollergames I choose 500ms for all flashers, 999ms for motors and relays. For solenoids 30ms is a good value to start and if you want more power try it with 50ms.
+
+***  EDIT   ***
 
 Now that we have completed the game definition, we have to make the system use it. For this I generate a subroutine PB_init where PB_GameDefinition is selected.
 
