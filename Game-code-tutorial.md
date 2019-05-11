@@ -47,7 +47,6 @@ As I want to have to non-god mode as default, I can leaves the array as it is:
 
 The default values have to be in the same order as the elements in PB_setList.  
 If you want to know more about the settings system, please refer to the APC_setList in APC.ino, since the SettingTopic structure is also used for the system settings. That means you can find all the stuff mentioned above again in the APC.ino file with some real content and APC_ as the prefix. 
-### 1.3 Adding a new game
 The next topic of my game definition tells the system how to enter the game code. Since a normal game starts with the attract mode, the corresponding pointer is named RG_AttractMode. For starters just uncomment the RG_AttractMode copied from the Base Code and change it to this:  
 
     void RG_AttractMode() {
@@ -55,42 +54,53 @@ The next topic of my game definition tells the system how to enter the game code
 	  DispRow2 = DisplayLower;
 	  WriteUpper("MY NEW GAME     ");}
 
-The last topic of my new game definition is the PB_SolTimes. This is quite important as it tells the system what is the default turn on time for each solenoid in milliseconds.  
+The last topic of my new game definition is the RG_SolTimes. This is quite important as it tells the system what is the default turn on time for each solenoid in milliseconds.  
 To understand the importance of this just remember that we have different kinds of solenoids in a pinball machine and that motors, magnets and flashers are also handled by the solenoid drivers. Strictly spoken this solenoid times should be set before you even activate your solenoids for the first time because otherwise you won‘t be able to test them properly. However for the beginning you can fill all values with 30 which is not enough to really activate a motor or a magnet but at least you won‘t have any burnt coils because of the turn on times being too long.  
-For my Rollergames I choose 500ms for all flashers, 999ms for motors and relays. For solenoids 30ms is a good value to start and if you want more power try it with 50ms.
+For my Rollergames I choose 100ms for all flashers, 999ms for motors and relays. For solenoids 30ms is a good value to start and if you want more power try it with 50ms.
+### 1.3 Adding a new game
+Now that we have completed the game definition, we have to make the system use it. There is a subroutine named RG_init for this where RG_GameDefinition is selected.
 
-***  EDIT   ***
+    void RG_init() {
+	ACselectRelay =  RG_ACselectRelay;	// assign the number of the A/C select relay
+	GameDefinition = RG_GameDefinition;}	// read the game specific settings and highscores
 
-Now that we have completed the game definition, we have to make the system use it. For this I generate a subroutine PB_init where PB_GameDefinition is selected.
+Finally the new game code must be implemented into the APC.ino program. For this you have to locate the „Active Game“ menu entry in the APC_setList. 
 
-    void PB_init() {
-	GameDefinition = PB_GameDefinition;}  // read the game specific settings and highscores
+    {" ACTIVE GAME ",HandleTextSetting,&TxTGameSelect[0][0],0,4},
 
-Finally I have to impement the new game code into the APC.ino program. For this I look at the „Active Game“ menu entry in the APC_setList. 
+The handler indicates a text setting with the different text entries being in TXTGameSelect. Increase the last number by one, as this is the number of available settings and we're about to add one. The 4 from above means that I have 5 game entries (the system starts counting with 0). After that I change TXTGameSelect to
 
-    {" ACTIVE GAME ",HandleTextSetting,&TxTGameSelect[0][0],0,1},
+    char TxTGameSelect[5][17] = {{" BASE  CODE     "},{" BLACK KNIGHT   "},{"    PINBOT      "},{"  USB  CONTROL  "},{"  ROLLERGAMES   "}};
 
-The handler indicates a text setting with the different text entries being in TXTGameSelect. I change the 1 at the end to 2, because after adding my Pinbot I‘ll be having 3 game entries and the system starts counting with 0. After that I change TXTGameSelect to
-
-    char TxTGameSelect[3][15] = {{" BLACK KNIGHT "},{" FIRE   POWER "},{"    PINBOT    "}};
-
-which means that from now on Pinbot will be listed in my „Active Game“ selection  menu and the variable APC_setting[ActiveGame] can become 2 when Pinbot is selected.  
+which means that from now on Rollergames will be listed in my „Active Game“ selection  menu and the variable APC_setting[ActiveGame] will become 4 when Pinbot is selected.  
 
 The last step is to locate Init_System2 in APC.ino where the initialization routine of the selected game is called after the system has started. With my Pinbot included the switch statement of my selected game looks like this:
 
+	void Init_System2(byte State) {
 	switch(APC_settings[ActiveGame]) {	// init calls for all valid games
 	case 0:
-	  BK_init();
-	  break;
+		BC_init();
+		break;
+	case 1:
+		BK_init();
+		break;
 	case 2:
-	  PB_init();
-	  break;
+		PB_init();
+		break;
+	case 3:
+		USB_init();
+		break;
+	case 4:
+		RG_init();
+		break;
 	default:
-	  WriteUpper("NO GAMESELECTD");
-	  while (true) {}
+		WriteUpper("NO GAMESELECTD  ");
+		while (true) {}
 	}
 
-Note that there‘s a menu entry for a Firepower, but no case 1 in the switch statement. That means I plan to do a Firepower also, but haven‘t done it yet which will result in the message „no game selected“ if someone chooses Firepower in the settings menu.
+
+     ----  EDIT   -----
+
 ### 1.4 Summary
 For those of you who lost track, here is my Pinbot.ino with all the parts as described above.
 
