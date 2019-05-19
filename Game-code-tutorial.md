@@ -102,6 +102,46 @@ If you start this, your pinball will first complain about missing files for high
 
 ## 2 Basic game functions
 
+Until now we just have shown some text in the displays, so it's time to add some functionality.
+
+### 2.1 Lamps
+
+In order to use lamps we have to set the LampPattern pointer to an array which stores the state of all lamps. The array consists of lamp columns with each one storing the state of 8 lamps. That means we need 8 columns to store the state of all 64 lamps. If you don't want to do something fancy, you don't have to care about this, just be sure to add
+
+    LampPattern = LampColumns;		// point to the standard lamp array
+
+to your code. This will make your system use the standard lamp array which is used by all lamp related commands.
+
+Turning on a lamp is quite simple. Just get the number of the lamp you want to turn on from your pinball's manual and use
+
+    TurnOnLamp(LampNumber);
+
+to do so. The corresponding command to turn it off is
+
+    TurnOffLamp(LampNumber);
+
+If you want to make a lamp blink use
+
+    AddBlinkLamp(LampNumber, Period in ms);
+
+To stop the blinking use
+
+    RemoveBlinkLamp(LampNumber);
+
+Note that all lamps having the same blinking period are blinking synchronously.
+
+With all the above added, our programm should look like this:
+
+    void RG_AttractMode() {                          // Attract Mode
+	DispRow1 = DisplayUpper;
+	DispRow2 = DisplayLower;
+	WriteUpper("MY NEW GAME     ");
+	LampPattern = LampColumns;                   // point to the standard lamp array
+	TurnOnLamp(53);
+	AddBlinkLamp(54, 250);}
+
+In this example lamp 53 is turned on permanently while lamp 54 is blinking with a period of 250ms (4 times per second)
+
 *********** EDIT ************
 
 ## 3 The Attract Mode
