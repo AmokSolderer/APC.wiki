@@ -142,6 +142,21 @@ With all the above added, our programm should look like this:
 
 In this example lamp 53 is turned on permanently while lamp 54 is blinking with a period of 250ms (4 times per second)
 
+### 2.2 Switches
+
+The APC offers two ways to use switches. First you can use
+
+    QuerySwitch(SwitchNumber);
+
+to get the current status of a switch. A return value of 'true' means that the switch is activated.
+
+The second way is to use a switch handler, which is a program that is called when a switch is activated or released. For now we want to handle only switches being activated.
+
+    Switch_Pressed = RG_TestSW;
+    Switch_Released = DummyProcess;
+
+If a switch is activated (pressed) the routine RG_TestSW will be called with the switch number as the argument. As we don't want to handle released switches, we just set the Switch_Released pointer to the DummyProcess, which does exactly nothing.
+
 *********** EDIT ************
 
 ## 3 The Attract Mode
