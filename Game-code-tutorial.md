@@ -183,8 +183,13 @@ Whenever a switch is activated the above handler will be called with the number 
 
 Don't be confused by switch number 8 as it's just to spare your lamps and displays. If you upload new software into the Arduino on the APC, it can happen that the lamps and displays are getting brighter than normal for a very short time. This wont damage them, but they're not going to like it either. To prevent this from happening just press the _High Score Reset_ button before the upload. This will invoke the blanking which causes lamps, displays and coils to be switched off.
 
-The impo
-If your machine also has drop targets you can just change the lamp, Switch and coil numbers and try it yourself. 
+The important part is the handling of the switches 49, 50 and 51. In the Rollergames these switches belong to the drop targets and the numbers are even matching to the corresponding lamps. In my case I'm just checking for every drop target switch whether it is active and in case that it is, the corresponding lamp is lit. If all targets are down, all lamps are turned off and the reset coil of the target bank is activated.
+
+If your machine also has drop targets you can just change the lamp, Switch and coil numbers and try it yourself. But be careful with your fingers when dropping the targets as they're coming up immediately when all three are down.
+
+Now, let's assume we want to have timed drop targets. Most machines with timed targets have a blinking lamp nearby to indicate a certain urgency. The Rollergames has none, but I just assign this task to lamp 53. This changes my switch handler to
+
+    
 
 *********** EDIT ************
 
