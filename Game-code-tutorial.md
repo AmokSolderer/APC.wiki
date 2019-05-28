@@ -157,27 +157,29 @@ The second way is to use a switch handler, which is a program that is called whe
 
 If a switch is activated (pressed) the routine TT_TestSW will be called with the switch number as the argument. As we don't want to handle released switches, we just set the Switch_Released pointer to the DummyProcess, which does exactly nothing.
 
+### 2.3 Solenoids
+
 First, let's bring the drop target bank of my Rollergames to live. For this, my first switch handler looks like this:
 
     void TT_TutorialSW(byte SwitchNo) {
-	switch (SwitchNo) {
-	case 8:                                             // high score reset
-		digitalWrite(Blanking, LOW);                      // invoke the blanking
-		break;
-	case 49:
-	case 50:
-	case 51:
-		if (QuerySwitch(49)) {
-			TurnOnLamp(49);}
-		if (QuerySwitch(50)) {
-			TurnOnLamp(50);}
-		if (QuerySwitch(51)) {
-			TurnOnLamp(51);}
-		if (QuerySwitch(49) && QuerySwitch(50) && QuerySwitch(51)) {
-			ActA_BankSol(6);
-			TurnOffLamp(49);
-			TurnOffLamp(50);
-			TurnOffLamp(51);}}}
+      switch (SwitchNo) {
+      case 8:                                       // high score reset
+        digitalWrite(Blanking, LOW);                // invoke the blanking
+        break;
+      case 49:
+      case 50:
+      case 51:
+        if (QuerySwitch(49)) {
+          TurnOnLamp(49);}
+        if (QuerySwitch(50)) {
+          TurnOnLamp(50);}
+        if (QuerySwitch(51)) {
+          TurnOnLamp(51);}
+        if (QuerySwitch(49) && QuerySwitch(50) && QuerySwitch(51)) {
+          ActA_BankSol(6);
+          TurnOffLamp(49);
+          TurnOffLamp(50);
+          TurnOffLamp(51);}}}
 
 Whenever a switch is activated the above handler will be called with the number as an argument. An easy way to handle the various switch is just to use a switch statement.
 
@@ -187,9 +189,36 @@ The important part is the handling of the switches 49, 50 and 51. In the Rollerg
 
 If your machine also has drop targets you can just change the lamp, Switch and coil numbers and try it yourself. But be careful with your fingers when dropping the targets as they're coming up immediately when all three are down.
 
+### 2.3 Timers
+
 Now, let's assume we want to have timed drop targets. Most machines with timed targets have a blinking lamp nearby to indicate a certain urgency. The Rollergames has none, but I just assign this task to lamp 53. This changes my switch handler to
 
-    
+    void TT_TutorialSW(byte SwitchNo) {
+	static byte DropTimer = 0;
+	switch (SwitchNo) {
+	case 8:                                          // high score reset
+	  digitalWrite(Blanking, LOW);                   // invoke the blanking
+	  break;
+	case 49:                                         // drop targets
+	case 50:
+	case 51:
+	  if (QuerySwitch(49) && QuerySwitch(50) && QuerySwitch(51)) {	// all targets down?
+	    if (DropTimer) {// timer running?
+	      KillTimer(DropTimer);                      // stop timer
+	      DropTimer = 0;                             // and indicate it
+	      RemoveBlinkLamp(53);}                      // turn off blinking lamp
+	    ActA_BankSol(6);}                            // reset drop targets
+	  else {                                         // not all targets down
+	    if (!DropTimer) {                            // timer not yet running?
+	      AddBlinkLamp(53, 500);                     // start blinking lamp
+	      DropTimer = ActivateTimer(5000, 100, TT_TutorialSW);}}	// start timer for 5s
+	  break;
+	case 100:                                        // timer has run out
+	  DropTimer = 0;                                 // indicate it
+	  RemoveBlinkLamp(53);                           // turn off blinking lamp
+	  ActA_BankSol(6);                               // reset drop targets
+	  break;}}
+
 
 *********** EDIT ************
 
