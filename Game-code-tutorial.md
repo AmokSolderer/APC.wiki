@@ -2,27 +2,27 @@
 ***
 # How to create my own game code?
 
-Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested the adapted BaseCode.ino as described in the [main WIKI](https://github.com/AmokSolderer/APC/wiki) and now you‘re keen to write your own stuff. This document will use the generation of a new Rollergames code sheet as an example to explain how to do so. Please use the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview about the available commands and variables.
+Let‘s assume you just built your own APC board and put it in your pinball machine. You have probably tested the adapted BaseCode.ino as described in the [main WIKI](https://github.com/AmokSolderer/APC/wiki) and now you‘re keen to write your own stuff. In this document I will generate a tutorial code sheet as an example to explain how to do so. In my case the tutorial is supposed to run in a Rollergames pinball, but you can adapt it to other machines or just read it to understand the principles of the APC API. Please use the [APC software reference](https://github.com/AmokSolderer/APC/blob/master/DOC/Software/APC_SW_reference.pdf) to get an overview about the available commands and variables.
 
 ## 1 Adding a new codesheet
-First of all copy your modified BaseCode.ino and rename it to a new .ino file in the APC folder. In my case I create the file Rollergames.ino in the APC folder where APC.ino, BlackKnight.ino and so on are already present. Then change all BC_ prefixes to those of your own game or you will get compilation errors. For the Rollergames, I change them all to RG_.
+First of all I copy my modified BaseCode.ino and rename it to a new .ino file in the APC folder. In my case I create the file Tutorial.ino in the APC folder where APC.ino, BlackKnight.ino and so on are already present. Then I change all BC_ prefixes to those of my own game to avoid compilation errors. For the Tutorial, I change them all to TT_.
 ### 1.1 The GameDefinition structure
 After changing all the prefixes, my GameDefinition structure looks like this:
 
-    struct GameDef RG_GameDefinition = {
-        RG_setList,                           // GameSettingsList
-        (byte*)RG_defaults,                   // GameDefaultsPointer
-        "RG_SET.BIN",                         // GameSettingsFileName
-        "RG_SCORE.BIN",                       // HighScoresFileName
-        RG_AttractMode,                       // AttractMode
-        RG_SolTimes};                         // Default activation times of solenoids
+    struct GameDef TT_GameDefinition = {
+        TT_setList,                           // GameSettingsList
+        (byte*)TT_defaults,                   // GameDefaultsPointer
+        "TT_SET.BIN",                         // GameSettingsFileName
+        "TT_SCORE.BIN",                       // HighScoresFileName
+        TT_AttractMode,                       // AttractMode
+        TT_SolTimes};                         // Default activation times of solenoids
 
 Every game has its own highscore and settings file to be stored on the SD card. The two filenames  tell the system which names to use. They can be chosen freely as long as they don‘t exceed 8 characters. The other variables have to be defined as follows.
 ### 1.2 Changing the settings menu
-RG_setList has to be a list of SettingTopic structures. They determine how the game settings menu of my Rollergames machine will look like and how these settings will be handled. As an example there is a 'God Mode' defined in the Base Code settings (whatever this might be, but it can't harm to have one). I leave it as it is, which makes my settings list look like this:
+TT_setList has to be a list of SettingTopic structures. They determine how the game settings menu of my Tutorial machine will look like and how these settings will be handled. As an example there is a 'God Mode' defined in the Base Code settings (whatever this might be, but it can't harm to have one). I leave it as it is, which makes my settings list look like this:
 
-    struct SettingTopic RG_setList[5] = {{"  GOD   MODE  ",HandleBoolSetting,0,0,0}, // defines the game specific settings
-		{" RESET  HIGH  ",RG_ResetHighScores,0,0,0},
+    struct SettingTopic TT_setList[5] = {{"  GOD   MODE  ",HandleBoolSetting,0,0,0}, // defines the game specific settings
+		{" RESET  HIGH  ",TT_ResetHighScores,0,0,0},
 		{"RESTOREDEFAULT",RestoreDefaults,0,0,0},
 		{"  EXIT SETTNGS",ExitSettings,0,0,0},
 		{"",NULL,0,0,0}};
@@ -33,10 +33,10 @@ Now that we have defined the game settings menu we also need the corresponding s
 
     byte game_settings[64];		// game settings to be stored on the SD
 
-When a SD card is detected during startup and a file with the name specified above is found (RG_SET.BIN) then its content is read into the game_setting array. If a file could not be found the pointer on position 2 of the game definition (RG_defaults) is used to read the default values. These values are also used if you choose Restore Default in the game settings menu.  
+When a SD card is detected during startup and a file with the name specified above is found (TT_SET.BIN) then its content is read into the game_setting array. If a file could not be found the pointer on position 2 of the game definition (TT_defaults) is used to read the default values. These values are also used if you choose Restore Default in the game settings menu.  
 As I want to have to non-god mode as default, I can leaves the array as it is: 
 
-    const byte RG_defaults[64] = {0,0,0,0,0,0,0,0,		// game default settings
+    const byte TT_defaults[64] = {0,0,0,0,0,0,0,0,		// game default settings
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0,
@@ -45,24 +45,24 @@ As I want to have to non-god mode as default, I can leaves the array as it is:
 				      0,0,0,0,0,0,0,0,
 				      0,0,0,0,0,0,0,0};
 
-The default values have to be in the same order as the elements in PB_setList.  
+The default values have to be in the same order as the elements in TT_setList.  
 If you want to know more about the settings system, please refer to the APC_setList in APC.ino, since the SettingTopic structure is also used for the system settings. That means you can find all the stuff mentioned above again in the APC.ino file with some real content and APC_ as the prefix. 
-The next topic of my game definition tells the system how to enter the game code. Since a normal game starts with the attract mode, the corresponding pointer is named RG_AttractMode. For starters just uncomment the RG_AttractMode copied from the Base Code and change it to this:  
+The next topic of my game definition tells the system how to enter the game code. Since a normal game starts with the attract mode, the corresponding pointer is named TT_AttractMode. For starters I just uncomment the TT_AttractMode copied from the Base Code and change it to this:  
 
-    void RG_AttractMode() {
+    void TT_AttractMode() {
 	  DispRow1 = DisplayUpper;
 	  DispRow2 = DisplayLower;
 	  WriteUpper("MY NEW GAME     ");}
 
-The last topic of my new game definition is the RG_SolTimes. This is quite important as it tells the system what is the default turn on time for each solenoid in milliseconds.  
+The last topic of my new game definition is the TT_SolTimes. This is quite important as it tells the system what is the default turn on time for each solenoid in milliseconds.  
 To understand the importance of this just remember that we have different kinds of solenoids in a pinball machine and that motors, magnets and flashers are also handled by the solenoid drivers. Strictly spoken this solenoid times should be set before you even activate your solenoids for the first time because otherwise you won‘t be able to test them properly. However for the beginning you can fill all values with 30 which is not enough to really activate a motor or a magnet but at least you won‘t have any burnt coils because of the turn on times being too long.  
 For my Rollergames I choose 100ms for all flashers, 999ms for motors and relays. For solenoids 30ms is a good value to start and if you want more power try it with 50ms.
 ### 1.3 Adding a new game
-Now that we have completed the game definition, we have to make the system use it. There is a subroutine named RG_init for this where RG_GameDefinition is selected.
+Now that we have completed the game definition, we have to make the system use it. There is a subroutine named TT_init for this where TT_GameDefinition is selected.
 
-    void RG_init() {
-	ACselectRelay =  RG_ACselectRelay;	// assign the number of the A/C select relay
-	GameDefinition = RG_GameDefinition;}	// read the game specific settings and highscores
+    void TT_init() {
+	ACselectRelay =  TT_ACselectRelay;	// assign the number of the A/C select relay
+	GameDefinition = TT_GameDefinition;}	// read the game specific settings and highscores
 
 Finally the new game code must be implemented into the APC.ino program. For this you have to locate the „Active Game“ menu entry in the APC_setList. 
 
@@ -70,11 +70,11 @@ Finally the new game code must be implemented into the APC.ino program. For this
 
 The handler indicates a text setting with the different text entries being in TXTGameSelect. Increase the last number by one, as this is the number of available settings and we're about to add one. The 4 from above means that I have 5 game entries (the system starts counting with 0). After that I change TXTGameSelect to
 
-    char TxTGameSelect[5][17] = {{" BASE  CODE     "},{" BLACK KNIGHT   "},{"    PINBOT      "},{"  USB  CONTROL  "},{"  ROLLERGAMES   "}};
+    char TxTGameSelect[5][17] = {{" BASE  CODE     "},{" BLACK KNIGHT   "},{"    PINBOT      "},{"  USB  CONTROL  "},{"  TUTORIAL      "}};
 
-which means that from now on Rollergames will be listed in my „Active Game“ selection  menu and the variable APC_setting[ActiveGame] will become 4 when Pinbot is selected.  
+which means that from now on Tutorial will be listed in my „Active Game“ selection  menu and the variable APC_setting[ActiveGame] will become 4 when it is selected.  
 
-The last step is to locate Init_System2 in APC.ino where the initialization routine of the selected game is called after the system has started. With my Pinbot included the switch statement of my selected game looks like this:
+The last step is to locate Init_System2 in APC.ino where the initialization routine of the selected game is called after the system has started. With my tutorial included the switch statement of my selected game looks like this:
 
 	void Init_System2(byte State) {
 	switch(APC_settings[ActiveGame]) {	// init calls for all valid games
@@ -91,7 +91,7 @@ The last step is to locate Init_System2 in APC.ino where the initialization rout
 		USB_init();
 		break;
 	case 4:
-		RG_init();
+		TT_init();
 		break;
 	default:
 		WriteUpper("NO GAMESELECTD  ");
@@ -132,7 +132,7 @@ Note that all lamps having the same blinking period are blinking synchronously.
 
 With all the above added, our programm should look like this:
 
-    void RG_AttractMode() {                          // Attract Mode
+    void TT_AttractMode() {                          // Attract Mode
 	DispRow1 = DisplayUpper;
 	DispRow2 = DisplayLower;
 	WriteUpper("MY NEW GAME     ");
@@ -152,10 +152,39 @@ to get the current status of a switch. A return value of 'true' means that the s
 
 The second way is to use a switch handler, which is a program that is called when a switch is activated or released. For now we want to handle only switches being activated.
 
-    Switch_Pressed = RG_TestSW;
+    Switch_Pressed = TT_TestSW;
     Switch_Released = DummyProcess;
 
-If a switch is activated (pressed) the routine RG_TestSW will be called with the switch number as the argument. As we don't want to handle released switches, we just set the Switch_Released pointer to the DummyProcess, which does exactly nothing.
+If a switch is activated (pressed) the routine TT_TestSW will be called with the switch number as the argument. As we don't want to handle released switches, we just set the Switch_Released pointer to the DummyProcess, which does exactly nothing.
+
+First, let's bring the drop target bank of my Rollergames to live. For this, my first switch handler looks like this:
+
+    void TT_TutorialSW(byte SwitchNo) {
+	switch (SwitchNo) {
+	case 8:                                             // high score reset
+		digitalWrite(Blanking, LOW);                      // invoke the blanking
+		break;
+	case 49:
+	case 50:
+	case 51:
+		if (QuerySwitch(49)) {
+			TurnOnLamp(49);}
+		if (QuerySwitch(50)) {
+			TurnOnLamp(50);}
+		if (QuerySwitch(51)) {
+			TurnOnLamp(51);}
+		if (QuerySwitch(49) && QuerySwitch(50) && QuerySwitch(51)) {
+			ActA_BankSol(6);
+			TurnOffLamp(49);
+			TurnOffLamp(50);
+			TurnOffLamp(51);}}}
+
+Whenever a switch is activated the above handler will be called with the number as an argument. An easy way to handle the various switch is just to use a switch statement.
+
+Don't be confused by switch number 8 as it's just to spare your lamps and displays. If you upload new software into the Arduino on the APC, it can happen that the lamps and displays are getting brighter than normal for a very short time. This wont damage them, but they're not going to like it either. To prevent this from happening just press the _High Score Reset_ button before the upload. This will invoke the blanking which causes lamps, displays and coils to be switched off.
+
+The impo
+If your machine also has drop targets you can just change the lamp, Switch and coil numbers and try it yourself. 
 
 *********** EDIT ************
 
