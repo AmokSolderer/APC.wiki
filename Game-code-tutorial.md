@@ -219,6 +219,22 @@ Now, let's assume we want to have timed drop targets. Most machines with timed t
 	  ActA_BankSol(6);                               // reset drop targets
 	  break;}}
 
+In this example I'm using a timer to reset the drop targets 5 seconds after the first target has been hit. 
+
+    DropTimer = ActivateTimer(5000, 100, TT_TutorialSW);}}	// start timer for 5s
+
+In this line a timer is activated with a running time of 5000ms. After this time it will call TT_TutorialSW with an argument value of 100. When this call happens the DropTimer variable is set to 0 to indicate that no timer is running which also means that all drop targets are up. Afterwards the blinking lamp 53 is turned off and the drop target bank is reset.
+
+If all three targets have been knocked down by the player the targets have to be re-set immediately and the timer must be deactivated. In order to deactivate a timer you need it's number which is returned by the ActivateTimer command when the timer is being started. Here, this number is being stored in the DropTimer variable and the KillTimer(DropTimer) command is used to get rid of the timer.
+
+Why to call TT_TutorialSW and not some additional routine? 
+
+Both will work, but with an additional routine you would need a global variable to store the timer number and an additional routine. Both is not necessarily harmful, but I prefer to keep to number of global variables and routines low to make the code easier to read and to indicate what belongs together.
+
+Of course if there's no need to kill a timer you don't have to store it's number. As an example let's try to avoid the drop targets being re-set immediately when the last target comes down. In a game this would probably knock the ball up against the glass or hamper the target reset because the ball is still above them. Instead I would like to wait for 200ms before resetting the targets. In the code you would move the corresponding ActA_BankSol(6) command to a new routine with the name TT_ResetDropTargets(byte Dummy) and just call it by 
+
+    ActivateTimer(200, 0, TT_ResetDropTargets);
+
 
 *********** EDIT ************
 
