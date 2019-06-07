@@ -235,11 +235,30 @@ Of course if there's no need to kill a timer you don't have to store it's number
 
     ActivateTimer(200, 0, TT_ResetDropTargets);
 
+## 3 A real game base
+Until now I have just explained how to control the basic hardware functions of the APC which basically should be all you need to start your own game code, but it's still a lot to do before the first ball is put into the plunger lane and drained balls are correctly handled. The BaseCode contains a basic framework with all the stuff necessary to run a game. So let's restore the original state of TT_AttractMode():
+
+    void TT_AttractMode() {                               // Attract Mode
+	DispRow1 = DisplayUpper;
+	DispRow2 = DisplayLower;
+	WriteUpper("MY NEW GAME     ");
+	LampPattern = LampColumns;                        // point to the standard lamp array
+	TurnOnLamp(53);
+	AddBlinkLamp(54, 250);
+	//Switch_Pressed = TT_TutorialSW;
+	//Switch_Released = DummyProcess;}
+	digitalWrite(VolumePin,HIGH);                    // set volume to zero
+	LampPattern = NoLamps;
+	AppByte2 = 0;
+	LampReturn = TT_AttractLampCycle;
+	ActivateTimer(1000, 0, TT_AttractLampCycle);
+	TT_AttractDisplayCycle(0);}
+
+First of all the sound is muted by setting the VolumePin to High state. Then all lamps are turned off by settings the LampPattern pointer to NoLamps. 
 
 *********** EDIT ************
 
-## 3 The Attract Mode
-Until now I just used the attract mode to show a message and enter the testmode. This is of course a bit lame since a normal attract mode features some fancy lightshow and displays status and highscore messages.
+ the attract mode to show a message and enter the testmode. This is of course a bit lame since a normal attract mode features some fancy lightshow and displays status and highscore messages.
 ### 3.1 ShowLampPatterns
 The ShowLampPatterns command provides an easy way to show complex lamp animations. To use it I create an array of LampPat structures, they consist of a 16bit duration value which determines how long a pattern is shown in ms and the corresponding lamp pattern array which has a bool value for every lamp status. A simple example could look like this:
 
