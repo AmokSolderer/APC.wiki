@@ -2,7 +2,9 @@
 
 First you should know what you're dealing with, so take a look at the [APC schematics](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/APC_schematics.pdf). I have tried to design the hardware simple and straightforward, that means with a bit of hardware knowledge it shouldn't be a problem for you to understand how it works.
 
-In the schematic the names of the connectors are given for System7 and System11, but the System7 names are also valid for System3 - 6 and the System11 names match to System9.
+In the schematic the names of the connectors are given for System7 and System11, but the System7 names are also valid for System3 - 6 and the System11 names match to System9. The following picture should help you to determine where the various connectors belong:
+
+![APC connectors](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Connectors.png)
 
 However, the APC is only suited for you if you have that necessary knowledge of electronics, because you can easily damage you precious pinball machine when you don't do things right. You should at least own a logic probe to do some basic tests as described in the assembly help. After the board is done you have to deal with the software, so some experience in C is needed as well.
 
