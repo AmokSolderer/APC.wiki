@@ -6,7 +6,7 @@ In the schematic the names of the connectors are given for System7 and System11,
 
 ![APC connectors](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Connectors.png)
 
-However, the APC is only suited for you if you have that necessary knowledge of electronics, because you can easily damage you precious pinball machine when you don't do things right. You should at least own a logic probe to do some basic tests as described in the assembly help. After the board is done you have to deal with the software, so some experience in C is needed as well.
+However, the APC is only suited for you if you have some basic knowledge of electronics, because you can easily damage you precious pinball machine when you don't do things right. You should at least own a logic probe to do some basic tests as described in the assembly help. After the board is done you have to deal with the software, so some experience in C is needed as well.
 
 ## The Components
 
