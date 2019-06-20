@@ -279,7 +279,7 @@ To use ShowLampPattern, the global variable PatPointer must point to the pattern
 		Phase = 0;}                             // reset counter
 	ShowLampPatterns(1);}                           // call the player
 
-Here an additional array TT_AttractFlow ist used to store the pattern sequence to be played and the number of repetitions. By setting the LampReturn pointer to TT_AttractLampCycle it is ensured that it will be called again when ShowLampPatterns has completed the sequence. Then it has has to set the required pointers to the next sequence and run ShowLampPatterns again. In order to be able to stop the lamp animations, you can either add a stop functionality to TT_AttractLampCycle or you can call ShowLampPatterns(0) with the zero being the signal to stop.
+Here an additional array TT_AttractFlow ist used to store the pattern sequence to be played and the number of repetitions. By setting the LampReturn pointer to TT_AttractLampCycle it is ensured that it will be called again when ShowLampPatterns has completed the sequence. Then it has has to set the required pointers to the next sequence and run ShowLampPatterns again. In order to be able to stop the lamp animations, you can either add a stop functionality to TT_AttractLampCycle or you can call ShowLampPatterns(0) with the zero being the signal for it to stop.
 
 ### 3.2 Attract mode display cycling
 Usually the basic stuff being displayed during attract mode is the name of the machine, the points of the last game (if there was any) and the highscores.
@@ -338,5 +338,30 @@ Usually the basic stuff being displayed during attract mode is the name of the m
 In order to start the display cycling, the The PB_AttractDisplayCycle subroutine has to be called once from the attract mode. After that it can be regarded as an own and independent process which calls itself all 4s to update the displays.  
 As the timer number is not stored this time, the only way to stop this process is to call KillAllTimers() which kills all timers and therefore stops all processes. Normally this is not the most elegant way of process handling, but as the attract mode has quite some processes running, it makes sense to stop everything and start from scratch when leaving it.
 
+However, using KillAllTimers has it's pitfalls when dealing with processes keeping track of their timers by themselves. Let's take a look at ShowLampPatterns which is a part of APC.ino:
 
+    void ShowLampPatterns(byte Step) {                 // shows a series of lamp patterns - start with step being one - stop with step being zero
+	static byte Timer = 0;
+	unsigned int Buffer = (PatPointer+Step-1)->Duration;  // buffer the duration for the current pattern
+	if (!Step) {                                   // kill signal received?
+		if (Timer) {
+			KillTimer(Timer);
+			Timer = 0;}}
+	else {                                         // no kill signal
+		if (StrobeLightsTimer) {
+			LampBuffer = ((PatPointer+Step-1)->Pattern)-1;} // show the pattern
+		else {
+			LampPattern = ((PatPointer+Step-1)->Pattern)-1;}// show the pattern
+		Step++;                                // increase the pattern number
+		if (!((PatPointer+Step-1)->Duration)) { // if the duration for the next pattern is 0
+			Step = 1;                      // reset the pattern
+			FlowRepeat--;                  // decrease the number of repetitions
+			if (!FlowRepeat) {             // if no more repetitions pending
+				Timer = 0;             // indicate that the process has stopped
+				if (LampReturn) {      // is a return pointer given?
+					LampReturn(0);} // call the procedure
+				return;}}              // otherwise just quit
+		Timer = ActivateTimer(Buffer, Step, ShowLampPatterns);}} // come back after the given duration
+
+It uses a static variable to keep track of the timer it's using to call itself. If you call it with Step being zero it will kill the timer and quit without starting a new one, marking it by setting the static timer variable to zero. If you use the KillAllTimers command while ShowLampPatterns is active, the timer will be stopped without ShowLampPatterns knowing about it. That will cause the static timer variable to be not zero, albeit the timer is not active any more
 ***
