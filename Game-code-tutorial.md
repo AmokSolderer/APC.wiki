@@ -255,18 +255,13 @@ Until now I have just explained how to control the basic hardware functions of t
 	ActivateTimer(1000, 0, TT_AttractLampCycle);
 	TT_AttractDisplayCycle(0);}
 
-The first of the new commands is muting the sound by setting the VolumePin to High state. Then all lamps are turned off by settings the LampPattern pointer to NoLamps.
+The first of the new commands is muting the sound by setting the VolumePin to High state. Then all lamps are turned off by settings the LampPattern pointer to NoLamps. Next is setting the LampReturn pointer to TT_AttractLampCycle which is controlling the lamp animations by using the ShowLampPatterns command during Attract Mode and then calling this routine with a timer. 
 
-*********** EDIT ************
-
- the attract mode to show a message and enter the testmode. This is of course a bit lame since a normal attract mode features some fancy lightshow and displays status and highscore messages.
 ### 3.1 ShowLampPatterns
-The ShowLampPatterns command provides an easy way to show complex lamp animations. To use it I create an array of LampPat structures, they consist of a 16bit duration value which determines how long a pattern is shown in ms and the corresponding lamp pattern array which has a bool value for every lamp status. A simple example could look like this:
-
-    const struct LampPat PB_AttractPat1[4] = {{300,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-    {300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-    {300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
-    {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}};
+The ShowLampPatterns command provides an easy way to show complex lamp animations for playfield lamps. Hence, it ignores the first 8 lamps as they're usually located in the backbox. To use it create an array of LampPat structures. They consist of a 16bit duration value which determines how long a pattern is shown in ms and the corresponding lamp pattern array which uses bytes to define the status for every lamp. A simple example can be found at the beginning of Tutorial.ino. TT_AttractPat1 starts with lamp 9 and proceeds to the next after 250ms. Basically this does the same as the single lamp test in the test mode, but only for lamps starting from 9.
+    																		// Duration..11111110...22222111...33322222...43333333...44444444...55555554...66666555
+			// Duration..65432109...43210987...21098765...09876543...87654321...65432109...43210987
+const struct LampPat TT_AttractPat1[57] ={{250,0b00000001,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000},
 
 This displays the first third of all lamps for 300ms, then the second third and so on. The duration of the last pattern has to be zero to indicate the end (the lamp states of the last entry is ignored.  
 
