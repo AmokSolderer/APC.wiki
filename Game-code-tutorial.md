@@ -243,8 +243,9 @@ Until now I have just explained how to control the basic hardware functions of t
 	DispRow2 = DisplayLower;
 	WriteUpper("MY NEW GAME     ");
 	LampPattern = LampColumns;                        // point to the standard lamp array
-	TurnOnLamp(53);
-	AddBlinkLamp(54, 250);
+	//TurnOnLamp(53);
+	//AddBlinkLamp(54, 250);
+        Switch_Pressed = TT_AttractModeSW;
 	//Switch_Pressed = TT_TutorialSW;
 	//Switch_Released = DummyProcess;}
 	digitalWrite(VolumePin,HIGH);                    // set volume to zero
@@ -254,7 +255,7 @@ Until now I have just explained how to control the basic hardware functions of t
 	ActivateTimer(1000, 0, TT_AttractLampCycle);
 	TT_AttractDisplayCycle(0);}
 
-First of all the sound is muted by setting the VolumePin to High state. Then all lamps are turned off by settings the LampPattern pointer to NoLamps. 
+The first of the new commands is muting the sound by setting the VolumePin to High state. Then all lamps are turned off by settings the LampPattern pointer to NoLamps.
 
 *********** EDIT ************
 
