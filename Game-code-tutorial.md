@@ -266,74 +266,74 @@ The ShowLampPatterns command provides an easy way to show complex lamp animation
 
 The example above will light lamp 9 for 250ms before moving on to the next row. The two lines above are to help you locate the right lamps, by showing the number of the lamp below with the upper row indication the decade of the lamp number. The last row of such an array is marked by the duration being zero.  
 
-To show it, the global variable PatPointer must point to PB_AttractPat1 and FlowRepeat specifies the number of repetitions to be shown. Hence, if I add
+To use ShowLampPattern, the global variable PatPointer must point to the pattern array and FlowRepeat specifies the number of repetitions to be shown. A simple program to play various sequences is shown below
 
-	PatPointer = PB_AttractPat1;
-	FlowRepeat = 100;
-	ShowLampPatterns(0);
+    void TT_AttractLampCycle(byte Event) {              // play multiple lamp pattern series
+	static byte Phase;
+	if (Event == 1) {                               // initial call?
+	  Phase = 0;}                                   // reset cycle phase
+	PatPointer = TT_AttractFlow[Phase].FlowPat;     // set the pointer to the current series
+	FlowRepeat = TT_AttractFlow[Phase].Repeat;      // set the repetitions
+	Phase++;                                        // increase counter
+	if (!TT_AttractFlow[Phase].Repeat) {            // repetitions of next series = 0?
+		Phase = 0;}                             // reset counter
+	ShowLampPatterns(1);}                           // call the player
 
-to my attract mode, I get 100 cycles of the sequence above.  
-ShowLampPatterns stores the number of the timer it currently uses in the ByteBuffer3 variable. That means I have to kill this timer if I want to stop this process before the 100 cycles have been completed.  
-If, on the other hand, the cycles have been completed, ShowLampPatterns will call the process to which LampReturn is pointing. This can be used to show the next lamp pattern cycle.
+Here an additional array TT_AttractFlow ist used to store the pattern sequence to be played and the number of repetitions. By setting the LampReturn pointer to TT_AttractLampCycle it is ensured that it will be called again when ShowLampPatterns has completed the sequence. Then it has has to set the required pointers to the next sequence and run ShowLampPatterns again. In order to be able to stop the lamp animations, you can either add a stop functionality to TT_AttractLampCycle or you can call ShowLampPatterns(0) with the zero being the signal to stop.
 
 ### 3.2 Attract mode display cycling
 Usually the basic stuff being displayed during attract mode is the name of the machine, the points of the last game (if there was any) and the highscores.
 
-    void PB_AttractDisplayCycle(byte Event) {
-      PB_CheckForLockedBalls(0);
-      switch (Event) {
-        case 0:
-          WriteUpper2("THE APC       ");
-          ActivateTimer(50, 1, ScrollUpper);
-          ActivateTimer(900, 1, PB_AttractScroll);
-          WriteLower2("              ");
-          ActivateTimer(1400, 1, ScrollLower);
-          if (NoPlayers) {                                     // was there a previous game?
-            Event++;}                                          // proceed to case 1 next time
-          else {                                               // no previous games since power on
-            Event = 2;}                                        // skip case 1
-          break;
-        case 1:                                                // show points of previous game
-          WriteUpper2("              ");                       // erase display
-          WriteLower2("              ");
-          for (i=1; i<=NoPlayers; i++) {                       // display the points of all active players
-            ShowNumber(8*i-1, Points[i]);}
-          ActivateTimer(50, 1, ScrollUpper);
-          ActivateTimer(900, 1, ScrollLower);
-          Event++;
-          break;
-        case 2:                                                // Show highscores
-          WriteUpper2("1>     2>     ");
-          WriteLower2("              ");
-          for (i=0; i<3; i++) {
-            *(DisplayUpper2+8+2*i) = DispPattern1[(HallOfFame.Initials[i]-32)*2];
-            *(DisplayUpper2+8+2*i+1) = DispPattern1[(HallOfFame.Initials[i]-32)*2+1];
-            *(DisplayUpper2+24+2*i) = DispPattern1[(HallOfFame.Initials[3+i]-32)*2];
-            *(DisplayUpper2+24+2*i+1) = DispPattern1[(HallOfFame.Initials[3+i]-32)*2+1];}
-          ShowNumber(23, HallOfFame.Scores[0]);
-          ShowNumber(31, HallOfFame.Scores[1]);
-          ActivateTimer(50, 1, ScrollUpper);
-          ActivateTimer(900, 1, ScrollLower2);
-          Event++;
-          break;
-        case 3:
-          WriteUpper2("3>     4>     ");
-          WriteLower2("              ");
-           for (i=0; i<3; i++) {
-            *(DisplayUpper2+8+2*i) = DispPattern1[(HallOfFame.Initials[6+i]-32)*2];
-            *(DisplayUpper2+8+2*i+1) = DispPattern1[(HallOfFame.Initials[6+i]-32)*2+1];
-            *(DisplayUpper2+24+2*i) = DispPattern1[(HallOfFame.Initials[9+i]-32)*2];
-            *(DisplayUpper2+24+2*i+1) = DispPattern1[(HallOfFame.Initials[9+i]-32)*2+1];}
-          ShowNumber(23, HallOfFame.Scores[2]);
-          ShowNumber(31, HallOfFame.Scores[3]);
-          ActivateTimer(50, 1, ScrollUpper);
-          ActivateTimer(900, 1, ScrollLower2);
-          Event = 0;}
-        ActivateTimer(4000, Event, PB_AttractDisplayCycle);}
-
-    void PB_AttractScroll(byte Dummy) {
-      WriteUpper2("PINBOT        ");
-      AddScrollUpper(1);}
+    void TT_AttractDisplayCycle(byte Step) {
+	TT_CheckForLockedBalls(0);
+	switch (Step) {
+	case 0:
+		WriteUpper2("THE APC TUTORIAL");
+		ActivateTimer(50, 0, ScrollUpper);
+		WriteLower2("                ");
+		ActivateTimer(1000, 0, ScrollLower2);
+		if (NoPlayers) {                             // if there were no games before skip the next step
+			Step++;}
+		else {
+			Step = 2;}
+		break;
+	case 1:
+		WriteUpper2("                ");             // erase display
+		WriteLower2("                ");
+		for (i=1; i<=NoPlayers; i++) {               // display the points of all active players
+			ShowNumber(8*i-1, Points[i]);}
+		ActivateTimer(50, 0, ScrollUpper);
+		ActivateTimer(900, 0, ScrollLower2);
+		Step++;
+		break;
+	case 2:	                                             // Show highscores
+		WriteUpper2("1>              ");
+		WriteLower2("2>              ");
+		for (i=0; i<3; i++) {
+			*(DisplayUpper2+8+2*i) = DispPattern1[(HallOfFame.Initials[i]-32)*2];
+			*(DisplayUpper2+8+2*i+1) = DispPattern1[(HallOfFame.Initials[i]-32)*2+1];
+			*(DisplayLower2+8+2*i) = DispPattern2[(HallOfFame.Initials[3+i]-32)*2];
+			*(DisplayLower2+8+2*i+1) = DispPattern2[(HallOfFame.Initials[3+i]-32)*2+1];}
+		ShowNumber(15, HallOfFame.Scores[0]);
+		ShowNumber(31, HallOfFame.Scores[1]);
+		ActivateTimer(50, 0, ScrollUpper);
+		ActivateTimer(900, 0, ScrollLower2);
+		Step++;
+		break;
+	case 3:
+		WriteUpper2("3>              ");
+		WriteLower2("4>              ");
+		for (i=0; i<3; i++) {
+			*(DisplayUpper2+8+2*i) = DispPattern1[(HallOfFame.Initials[6+i]-32)*2];
+			*(DisplayUpper2+8+2*i+1) = DispPattern1[(HallOfFame.Initials[6+i]-32)*2+1];
+			*(DisplayLower2+8+2*i) = DispPattern2[(HallOfFame.Initials[9+i]-32)*2];
+			*(DisplayLower2+8+2*i+1) = DispPattern2[(HallOfFame.Initials[9+i]-32)*2+1];}
+		ShowNumber(15, HallOfFame.Scores[2]);
+		ShowNumber(31, HallOfFame.Scores[3]);
+		ActivateTimer(50, 0, ScrollUpper);
+		ActivateTimer(900, 0, ScrollLower2);
+		Step = 0;}
+	ActivateTimer(4000, Step, TT_AttractDisplayCycle);}
 
 In order to start the display cycling, the The PB_AttractDisplayCycle subroutine has to be called once from the attract mode. After that it can be regarded as an own and independent process which calls itself all 4s to update the displays.  
 As the timer number is not stored this time, the only way to stop this process is to call KillAllTimers() which kills all timers and therefore stops all processes. Normally this is not the most elegant way of process handling, but as the attract mode has quite some processes running, it makes sense to stop everything and start from scratch when leaving it.
