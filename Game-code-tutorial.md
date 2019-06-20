@@ -259,11 +259,12 @@ The first of the new commands is muting the sound by setting the VolumePin to Hi
 
 ### 3.1 ShowLampPatterns
 The ShowLampPatterns command provides an easy way to show complex lamp animations for playfield lamps. Hence, it ignores the first 8 lamps as they're usually located in the backbox. To use it create an array of LampPat structures. They consist of a 16bit duration value which determines how long a pattern is shown in ms and the corresponding lamp pattern array which uses bytes to define the status for every lamp. A simple example can be found at the beginning of Tutorial.ino. TT_AttractPat1 starts with lamp 9 and proceeds to the next after 250ms. Basically this does the same as the single lamp test in the test mode, but only for lamps starting from 9.
-    																		// Duration..11111110...22222111...33322222...43333333...44444444...55555554...66666555
-			// Duration..65432109...43210987...21098765...09876543...87654321...65432109...43210987
-const struct LampPat TT_AttractPat1[57] ={{250,0b00000001,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000},
 
-This displays the first third of all lamps for 300ms, then the second third and so on. The duration of the last pattern has to be zero to indicate the end (the lamp states of the last entry is ignored.  
+    // Duration..11111110...22222111...33322222...43333333...44444444...55555554...66666555
+    // Duration..65432109...43210987...21098765...09876543...87654321...65432109...43210987
+           250,0b00000001,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000,0b00000000},
+
+The example above will light lamp 9 for 250ms before moving on to the next row. The two lines above are to help you locate the right lamps, by showing the number of the lamp below with the upper row indication the decade of the lamp number. The last row of such an array is marked by the duration being zero.  
 
 To show it, the global variable PatPointer must point to PB_AttractPat1 and FlowRepeat specifies the number of repetitions to be shown. Hence, if I add
 
