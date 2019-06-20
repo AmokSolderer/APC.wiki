@@ -338,30 +338,6 @@ Usually the basic stuff being displayed during attract mode is the name of the m
 In order to start the display cycling, the The PB_AttractDisplayCycle subroutine has to be called once from the attract mode. After that it can be regarded as an own and independent process which calls itself all 4s to update the displays.  
 As the timer number is not stored this time, the only way to stop this process is to call KillAllTimers() which kills all timers and therefore stops all processes. Normally this is not the most elegant way of process handling, but as the attract mode has quite some processes running, it makes sense to stop everything and start from scratch when leaving it.
 
-However, using KillAllTimers has it's pitfalls when dealing with processes keeping track of their timers by themselves. Let's take a look at ShowLampPatterns which is a part of APC.ino:
+However, using KillAllTimers has it's pitfalls when dealing with processes keeping track of their timers by themselves. Most of these processes use static variables to store the number of the timer they're currently using. If the timer is killed without the process being notified the static variable will still hold the value of a timer which doesn't exist any more. If for some reason the process is now ordered to stop, it might try to kill it's timer. If you're lucky this will just lead to an Error 11, which means that you have tried to kill a timer which is not in use. But if the corresponding timer is now being used by another process, then it will be killed which can lead to all kinds of problems that are really hard to track. For this reason you should be aware of which process is using timers in which phase of the game and you should take an Error 11 very seriously when it occurs as it means that you have lost track of your timers. An Error 11 will freeze the game in debug mode, when the 'Debug Mode' setting is set to 'no' the error will just be shown in the displays for some seconds, but the game will continue.
 
-    void ShowLampPatterns(byte Step) {                 // shows a series of lamp patterns - start with step being one - stop with step being zero
-	static byte Timer = 0;
-	unsigned int Buffer = (PatPointer+Step-1)->Duration;  // buffer the duration for the current pattern
-	if (!Step) {                                   // kill signal received?
-		if (Timer) {
-			KillTimer(Timer);
-			Timer = 0;}}
-	else {                                         // no kill signal
-		if (StrobeLightsTimer) {
-			LampBuffer = ((PatPointer+Step-1)->Pattern)-1;} // show the pattern
-		else {
-			LampPattern = ((PatPointer+Step-1)->Pattern)-1;}// show the pattern
-		Step++;                                // increase the pattern number
-		if (!((PatPointer+Step-1)->Duration)) { // if the duration for the next pattern is 0
-			Step = 1;                      // reset the pattern
-			FlowRepeat--;                  // decrease the number of repetitions
-			if (!FlowRepeat) {             // if no more repetitions pending
-				Timer = 0;             // indicate that the process has stopped
-				if (LampReturn) {      // is a return pointer given?
-					LampReturn(0);} // call the procedure
-				return;}}              // otherwise just quit
-		Timer = ActivateTimer(Buffer, Step, ShowLampPatterns);}} // come back after the given duration
-
-It uses a static variable to keep track of the timer it's using to call itself. If you call it with Step being zero it will kill the timer and quit without starting a new one, marking it by setting the static timer variable to zero. If you use the KillAllTimers command while ShowLampPatterns is active, the timer will be stopped without ShowLampPatterns knowing about it. That will cause the static timer variable to be not zero, albeit the timer is not active any more
 ***
