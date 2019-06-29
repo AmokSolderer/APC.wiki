@@ -353,7 +353,7 @@ which means that this routine is being called when a switch is activated. The co
 	case 8:                                       // high score reset
 		digitalWrite(Blanking, LOW);          // invoke the blanking
 		break;
-	case 20:                                      // outhole
+	case TT_OutholeSwitch:                        // outhole
 		ActivateTimer(200, 0, TT_CheckForLockedBalls); // check again in 200ms
 		break;
 	case 72:                                      // Service Mode
@@ -375,5 +375,16 @@ which means that this routine is being called when a switch is activated. The co
 	case 3:                                       // start game
 		TT_InitGame();}}
 
+This program only reacts to four switches. Switch 8 is the High Score Reset switch (at least for Sys7 and higher) and it activates the blanking signal when the switch is being pressed, which will turn off the displays, lights and all solenoids.
+
+This feature is for protecting the lamps and displays of your pinball machine while reprogramming the Arduino. Basically you can reprogram your System 'on the fly', but when the reset kicks in it can happen that the lamps and displays light up shortly. This wont damage them, but they wont like it either and therefore I recommend to press 'High Score Reset' before initiating the software upload. Then everything is deactivated and comes up again when the new software is uploaded.
+
+The next switch is activated when a ball arrives in the outhole, which is then shoved into the ball through.
+
+Switch 72 is the Advance Button which will initiate the test or settings mode depending on the position of switch 73 Up/Down. Note that BlinkScore and ShowLampPatterns are called before the KillAllTimers command is being executed. This is related to what I've written in the previous section. Also be sure to call ReleaseAllSolenoids after using KillAllTimers, because it will also kill the release timers for the solenoids. After that the state of switch 73 is queried and depending on the result the Test Mode or the Game Settings are being called.
+
+The next switch (3) is the game start button. It will call the InitGame routine which will do all the steps required to initialize a game and put a ball into the plunger lane. There's some quite complex stuff happening here, but for the moment it's enough for you to know that when the game is running and a switch is being activated the TT_GameMain routine is called. As you can see I have already inserted our drop target handling from the previous sections to the switches 49, 50 and 51 (they're for the Rollergames and probably different for your machine). That means you should be able to launch a ball and shoot the drop targets.
+
+I hope you got a rough overview about how the APC software interface works. If you're interested in using it, please post your questions to one of the forums mentioned on the front project page. I'm willing to expand this documentation when there is a need, but at the moment most people seem to be interested in using the APC with PinMame and MPF, so I focus on this for the time being.
 
 ***
