@@ -340,4 +340,40 @@ As the timer number is not stored this time, the only way to stop this process i
 
 However, using KillAllTimers has it's pitfalls when dealing with processes keeping track of their timers by themselves. Most of these processes use static variables to store the number of the timer they're currently using. If the timer is killed without the process being notified the static variable will still hold the value of a timer which doesn't exist any more. If for some reason the process is now ordered to stop, it might try to kill it's timer. If you're lucky this will just lead to an Error 11, which means that you have tried to kill a timer which is not in use. But if the corresponding timer is now being used by another process, then it will be killed which can lead to all kinds of problems that are really hard to track. For this reason you should be aware of which process is using timers in which phase of the game and you should take an Error 11 very seriously when it occurs as it means that you have lost track of your timers. An Error 11 will freeze the game in debug mode, when the 'Debug Mode' setting is set to 'no' the error will just be shown in the displays for some seconds, but the game will continue.
 
+### 3.3 Attract mode switch handler
+
+Now you know how to produce some light and display animations in the attract mode, but how to leave it? For this we need a switch handler. In void TT_AttractMode() of this Tutorial we have set
+
+    Switch_Pressed = TT_AttractModeSW;
+
+which means that this routine is being called when a switch is activated. The corresponding target routine looks like this:
+
+    void TT_AttractModeSW(byte Button) {              // Attract Mode switch behaviour
+	switch (Button) {
+	case 8:                                       // high score reset
+		digitalWrite(Blanking, LOW);          // invoke the blanking
+		break;
+	case 20:                                      // outhole
+		ActivateTimer(200, 0, TT_CheckForLockedBalls); // check again in 200ms
+		break;
+	case 72:                                      // Service Mode
+		BlinkScore(0);                        // stop score blinking
+		ShowLampPatterns(0);                  // stop lamp animations
+    KillAllTimers();
+		BallWatchdogTimer = 0;
+		CheckReleaseTimer = 0;
+    LampPattern = NoLamps;                            // Turn off all lamps
+    ReleaseAllSolenoids();
+    if (!QuerySwitch(73)) {														// Up/Down switch pressed?
+      WriteUpper("  TEST  MODE    ");
+      WriteLower("                ");
+      AppByte = 0;
+      ActivateTimer(1000, 0, TT_Testmode);}
+    else {
+      Settings_Enter();}
+		break;
+	case 3:                                       // start game
+		TT_InitGame();}}
+
+
 ***
