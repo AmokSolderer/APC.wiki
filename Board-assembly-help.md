@@ -56,7 +56,7 @@ This step is about the switches:
 
 [Top layer components of step 3](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step3.pdf)
 
-The later System11 machines do not use special solenoids any more, which means that connector 1J18 is not used. If you only want to use the APC in such machines you can skip the assembly of connector 1J18, as well as U19 and the resistor network RR1.
+The later System11 machines do not use special solenoids any more, which means that connector 1J18 is not used.
 
 For testing press the Advance button while Up/Down is in down position to enter the test mode. Now press Up/Down to bring it up again, proceed to the 'Switch Edges' test by pressing Advance and enter the test with the game start button. For every switch being closed its number will be shown in the display. Be sure to try switches from all rows and columns. 
 
