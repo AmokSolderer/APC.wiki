@@ -40,6 +40,12 @@ For later games featuring auxiliary power and interconnect boards there is no wa
 
 ![APC_Rollergames](https://github.com/AmokSolderer/APC/blob/master/DOC/PICS/APC_Rollergames.JPG)
 
+### Additional cable connections
+
+Sys3 - 7 games need a single wire for the display blanking. On the APC you can either use pin 12 of Display Segments 1 (1J5) or P3 which is a single pin located right next to 1J5 and labeled Blank_N. This signal must be connected to pin 4 of 1P3 (the connector which was plugged on 1J3 of your old CPU board).
+
+For a Sys7 game you also have to connect the comma signals. The APC has them on pin 10 (comma 1+2) and 11 (comma 3+4) of 1J5 and they have to be connected to pin 2 (comma 1+2) and pin 1 (comma 3+4) of the old 1P8.
+
 ## Software preparation
 
 To run the software you need at least the Arduino IDE with the SPI and the SdFat library installed.
