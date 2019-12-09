@@ -20,6 +20,8 @@ Step 1 covers the assembly of the socket for the Arduino Due, as well as the SD 
 
 [Top layer components of step 1](https://github.com/AmokSolderer/APC/blob/master/DOC/Hardware/Assembly/APC-top_step1.pdf)
 
+Take care of the polarity of capacitor C14. The positive terminal of this capacitor is marked with a wide line - it must be soldered on the board pad that's been marked with a small circle.
+
 The only reason I included the audio block into step 1 is that it includes a lot of small SMD components on the top layer which are easier to solder as long as the power connector is not assembled yet.
 
 There is a special test software to check the board after step 1. For this you need to use the [AudioSave.pl](https://github.com/AmokSolderer/APC/wiki/Useful-software-tools) tool to prepare two audio files, one named MUSIC.BIN which should be several minutes long and one just a few seconds long named SOUND.BIN. Store them on the SD Card and 
