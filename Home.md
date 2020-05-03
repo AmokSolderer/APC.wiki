@@ -58,6 +58,8 @@ The second option is to use the software as it is. For this you have to change y
 
 Note that you have to change some settings at the beginning of BaseCode.ino to adapt it to your machine. Most settings should be self-explanatory, but BC_SolTimes[32] probably isn't. In this array the default times of all solenoids are stored in ms. For Sys11 machines the first 8 entries are representing the A coils (A/C relay in state 'A'), followed by 16 entries for the non A/C coils (9 to 24 - with 23 and 24 being the flipper finger enable switches) and the last 8 entries are for the 'C' solenoids. A 'zero' settings means that the corresponding coil can be turned on permanently. Normally this should only be done for the flipper finger enables and relays, as normal coils will burn when being turned on too long. Only use 0 if you're sure what you're doing, otherwise use a value of 50 which won't be long enough for your relays to work properly but at least you're not going to inflict any damage to your coils.
 
+If your game has an A/C relay then you have to set the BC_SolTimes entry for your A/C relay to zero (like for any other relay of your game). Otherwise it is not allowed to permanently turn on your relay which will prevent any C bank solenoid from working. If this happens the A bank counterpart will be fired instead.
+
 ## The assembly
 
 The assembly should be done in steps with each one being followed by a functional test. All this is described in the [Board Assembly Help](https://github.com/AmokSolderer/APC/wiki/Board-assembly-help).
